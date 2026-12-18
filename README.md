@@ -63,7 +63,8 @@ assets/
                         site-footer.js, anim-suspend.js, install-button.js,
                         sw-register.js, three.min.js (three r149 subset)
   anim/                 Embedded SVG animations (adaptive vs locked baseline)
-  img/                  logos, favicons, PWA icons, og-flynn.png, article photos (+ WebP)
+  img/                  logos, favicons, PWA icons, og-flynn.png, article photos (+ WebP),
+                        team/ headshots (JPEG + WebP)
   audio/
     music/              In-game soundtrack (synthwave)
     sfx/                In-game sound effects

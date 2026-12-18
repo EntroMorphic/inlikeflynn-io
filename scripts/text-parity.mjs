@@ -52,7 +52,7 @@ function chunks(html) {
   const out = [];
   // tag headings and preformatted blocks so the reverse check can treat them separately
   // (\u0004 = a line break we want to keep; real source newlines are only whitespace)
-  s = s.replace(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, t, inner) => `\u0004\u0001H${inner.replace(/<br\s*\/?>/gi, ' ')}\u0002\u0004`)
+  s = s.replace(/<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, t, inner) => `\u0004\u0001H${inner.replace(/<br\b[^>]*>/gi, ' ')}\u0002\u0004`)
        .replace(/<pre\b[^>]*>([\s\S]*?)<\/pre>/gi, (_, inner) => `\u0004\u0001P${inner.replace(/\n/g, '\u0003')}\u0002\u0004`)
        .replace(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/gi, (_, inner) => `\u0004\u0001P${inner}\u0002\u0004`);
   s = s.replace(/[ \t\r\n]+/g, ' ');

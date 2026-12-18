@@ -15,7 +15,7 @@
   if (!mount || mount.dataset.ready) return;
   mount.dataset.ready = '1';
 
-  var V = '20261218-0231';
+  var V = '20261218-0304';
   var root = /\/pages\//.test(location.pathname) ? '../' : '';
   var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (here === '') here = 'index.html';

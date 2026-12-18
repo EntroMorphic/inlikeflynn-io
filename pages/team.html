@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#05080e" />
 <title>Team — Flynn</title>
-<meta name="description" content="The team behind Flynn — a small, senior group at FLYNNCOMM building deterministic anomaly detection for the equipment the world runs on." />
+<meta name="description" content="The team behind Flynn at FLYNNCOMM, LLC: Tripp Josserand-Austin (Founder and CEO), Philip Donegan (COO), Maxine Aitkenhead (SVP of Business Development) and advisor John Josserand." />
 <link rel="canonical" href="https://inlikeflynn.io/pages/team.html" />
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png" />
@@ -18,152 +18,152 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Flynn" />
 <meta property="og:title" content="Team — Flynn" />
-<meta property="og:description" content="The team behind Flynn — a small, senior group at FLYNNCOMM building deterministic anomaly detection for the equipment the world runs on." />
+<meta property="og:description" content="The team behind Flynn at FLYNNCOMM, LLC: founder Tripp Josserand-Austin, COO Philip Donegan, SVP of Business Development Maxine Aitkenhead and advisor John Josserand." />
 <meta property="og:url" content="https://inlikeflynn.io/pages/team.html" />
-<meta property="og:image" content="https://inlikeflynn.io/assets/img/og-flynn.png?v=20261218-0231" />
+<meta property="og:image" content="https://inlikeflynn.io/assets/img/og-flynn.png?v=20261218-0304" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Flynn — embedded anomaly detection. Equipment talks. Flynn listens." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Team — Flynn" />
-<meta name="twitter:description" content="The team behind Flynn — a small, senior group at FLYNNCOMM building deterministic anomaly detection for the equipment the world runs on." />
-<meta name="twitter:image" content="https://inlikeflynn.io/assets/img/og-flynn.png?v=20261218-0231" />
+<meta name="twitter:description" content="The team behind Flynn at FLYNNCOMM, LLC: founder Tripp Josserand-Austin, COO Philip Donegan, SVP of Business Development Maxine Aitkenhead and advisor John Josserand." />
+<meta name="twitter:image" content="https://inlikeflynn.io/assets/img/og-flynn.png?v=20261218-0304" />
 <link rel="preload" href="../assets/fonts/share-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../assets/fonts/share-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../assets/fonts/share-tech-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../assets/fonts/share-tech-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../assets/fonts/orbitron-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="../assets/css/fonts.css?v=20261218-0231" />
-<link rel="stylesheet" href="../assets/css/styles.css?v=20261218-0231" />
+<link rel="stylesheet" href="../assets/css/fonts.css?v=20261218-0304" />
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261218-0304" />
 <style>
-  .page-head {
-    padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 64px);
-  }
-  .page-head h1 { margin: 18px 0 24px; max-width: 16ch; }
-  .page-head h1 em { font-style: normal; color: var(--accent-2); }
-  .page-head .lede { max-width: 60ch; }
+  .page-head { padding: clamp(40px, 6vw, 84px) 0 clamp(28px, 4vw, 48px); }
+  .team-title { margin: 18px 0 24px; font-size: clamp(36px, 5.2vw, 64px); line-height: 1.04; }
+  .team-title em { font-style: normal; color: var(--accent-2); }
+  @media (max-width: 900px) { .team-title .br-wide { display: none; } }
+  .page-head .lede { max-width: 62ch; }
 
-  /* ----- team grid (Direction A — portrait cards) ----- */
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 820px;
-    gap: clamp(18px, 2vw, 24px);
-    padding-bottom: clamp(64px, 9vw, 128px);
+  .team-sec { padding: clamp(20px, 3vw, 36px) 0; }
+  .sec-label {
+    font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--mid); margin: 0 0 18px; display: flex; align-items: center; gap: 14px;
   }
-  @media (max-width: 880px) { .team-grid { grid-template-columns: 1fr; max-width: 440px; } }
+  .sec-label::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
 
-  .member {
-    border: 1px solid var(--hair);
-    border-radius: var(--r-lg);
-    background: color-mix(in oklab, var(--bone) 55%, transparent);
-    overflow: hidden;
+  /* ---- person cards ---- */
+  .person {
+    position: relative; border: 1px solid var(--hair); border-radius: var(--r-lg); overflow: hidden;
+    background: color-mix(in oklab, var(--bone) 62%, transparent);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     transition: border-color .25s, transform .25s;
   }
-  .member:hover { border-color: color-mix(in oklab, var(--accent-2) 45%, transparent); transform: translateY(-3px); }
+  .person:hover { border-color: color-mix(in oklab, var(--accent-2) 45%, transparent); transform: translateY(-2px); }
+  .person-body { padding: 22px 24px 24px; display: flex; flex-direction: column; }
+  .person-role { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .person-name { font-family: "Orbitron", var(--font-sans); font-weight: 600; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.2; margin: 10px 0 0; }
+  .person-org { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; color: var(--accent-2); margin-top: 6px; }
+  .person-name .nw { white-space: nowrap; }
+  @media (max-width: 420px) { .founder .person-name { font-size: 21px; } }
+  .person-bio { color: var(--ink-2); font-size: 15.5px; line-height: 1.55; margin: 14px 0 0; }
+  .tags { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; color: var(--ink-2);
+    padding: 5px 10px; border: 1px solid var(--hair); border-radius: 999px;
+    background: color-mix(in oklab, var(--accent-2) 6%, transparent);
+  }
+  .li-link {
+    align-self: flex-start; margin-top: 18px; display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent-2); text-decoration: none; padding: 7px 12px 7px 10px;
+    border: 1px solid color-mix(in oklab, var(--accent-2) 35%, transparent); border-radius: 8px;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .li-link svg { width: 14px; height: 14px; fill: currentColor; }
+  .li-link:hover, .li-link:focus-visible { color: #fff; border-color: var(--accent-2); background: color-mix(in oklab, var(--accent-2) 12%, transparent); }
+  .li-link:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
-  /* photo slot — monogram now; a real headshot drops straight in */
-  .ph-slot {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
+  /* photo slot: a real headshot (img.ph-img) covers the monogram when present */
+  .ph {
+    position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden;
     background:
-      radial-gradient(circle at 50% 36%, color-mix(in oklab, var(--accent-2) 16%, transparent), transparent 70%),
+      radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--accent-2) 18%, transparent), transparent 62%),
       var(--bone-2);
-    border-bottom: 1px solid var(--hair);
   }
-  .ph-slot::after {
-    content: "";
-    position: absolute; inset: 0;
+  .ph::before {                                   /* fine grid, like the scope */
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
     background-image:
-      linear-gradient(color-mix(in oklab, var(--accent-2) 8%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--accent-2) 8%, transparent) 1px, transparent 1px);
-    background-size: 26px 26px;
-    opacity: 0.5;
-    pointer-events: none;
+      linear-gradient(color-mix(in oklab, var(--accent-2) 9%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--accent-2) 9%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
-  /* the real photo: covers the monogram when it loads; removes itself on 404 */
-  .ph-img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    z-index: 2;
+  .ph::after {                                    /* ring around the initials */
+    content: ""; position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%;
+    border: 1.5px solid color-mix(in oklab, var(--accent-2) 55%, transparent);
+    box-shadow: 0 0 28px color-mix(in oklab, var(--accent-2) 30%, transparent), inset 0 0 24px color-mix(in oklab, var(--accent-2) 18%, transparent);
   }
-  .ph-mono {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    text-align: center;
+  .ph .ini {
+    position: relative; z-index: 1; font-family: "Orbitron", var(--font-sans); font-weight: 700;
+    font-size: clamp(34px, 3.4vw, 48px); letter-spacing: .04em; color: var(--accent-2);
+    text-shadow: 0 0 22px color-mix(in oklab, var(--accent-2) 50%, transparent);
   }
-  .ph-mono .ini {
-    font-family: "Orbitron", var(--font-sans);
-    font-weight: 700;
-    font-size: clamp(44px, 5vw, 60px);
-    letter-spacing: 0.02em;
-    color: var(--accent-2);
-    text-shadow: 0 0 26px color-mix(in oklab, var(--accent-2) 45%, transparent);
+  .ph-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+  /* with a photo: drop the ring, and fade the photo's lower edge into the card */
+  .ph.has-photo::after { display: none; }
+  .ph.has-photo::before {
+    z-index: 3; opacity: 1; background-size: auto;
+    background-image:
+      linear-gradient(to top, color-mix(in oklab, var(--bone) 70%, transparent) 0%, transparent 32%),
+      radial-gradient(ellipse 90% 90% at 50% 38%, transparent 55%, rgba(4, 7, 12, .42) 100%);   /* soft vignette evens out mixed backdrops */
   }
-  .ph-mono .ph-tag {
-    position: absolute;
-    bottom: -34px; left: 50%; transform: translateX(-50%);
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--mid);
-    white-space: nowrap;
+  .ph.has-photo .ph-img { filter: saturate(.92) contrast(1.03); }
+
+  /* founder: photo beside the bio */
+  .founder { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; }
+  .founder .ph { border-right: 1px solid var(--hair); aspect-ratio: auto; min-height: 320px; }   /* fills the card's full height */
+  .founder .person-body { padding: clamp(24px, 3vw, 40px); justify-content: center; }
+  .founder .person-name { font-size: clamp(24px, 2.4vw, 32px); }
+  .founder .person-bio { font-size: 17px; max-width: 62ch; }
+
+  /* leadership + advisors */
+  .crew { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); }
+  .crew .ph { aspect-ratio: 4 / 3; border-bottom: 1px solid var(--hair); }
+  .crew .person { display: flex; flex-direction: column; }
+  .crew .person-body { flex: 1; }
+  .crew .li-link { margin-top: auto; }
+  .crew .tags { margin-bottom: 18px; }
+
+  @media (max-width: 960px) {
+    .crew { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .founder { grid-template-columns: 1fr; }
+    .founder .ph { border-right: 0; border-bottom: 1px solid var(--hair); aspect-ratio: 4 / 3; }
+    .crew { grid-template-columns: 1fr; }
   }
 
-  .member-body { padding: 22px 24px 28px; }
-  .member-role {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent);
-    transition: color .2s;
+  /* origin */
+  .origin {
+    border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+    padding: clamp(28px, 4vw, 48px) 0; display: grid; grid-template-columns: 1fr; gap: 0;
   }
-  .member-name {
-    font-family: "Orbitron", var(--font-sans);
-    font-weight: 600;
-    font-size: clamp(20px, 1.7vw, 23px);
-    letter-spacing: -0.005em;
-    line-height: 1.15;
-    margin: 10px 0 0;
-  }
-  .member-bio {
-    color: var(--ink-2);
-    font-size: 15px;
-    line-height: 1.5;
-    margin: 14px 0 0;
-  }
-  .member-links {
-    display: flex;
-    gap: 14px;
-    margin-top: 18px;
-  }
-  .member-links a {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--mid);
-    border-bottom: 1px solid color-mix(in oklab, var(--accent-2) 30%, transparent);
-    padding-bottom: 2px;
-    transition: color .2s, border-color .2s;
-  }
-  .member-links a:hover { color: var(--accent-2); border-color: var(--accent-2); }
+  .origin .sec-label::after { display: none; }
+  .origin-lead { font-family: var(--font-title, inherit); font-size: clamp(21px, 2vw, 27px); line-height: 1.35; color: var(--ink); max-width: 46ch; margin: 0; }
+  .origin-body { color: var(--ink-2); font-size: 16.5px; line-height: 1.6; max-width: 62ch; margin: 16px 0 0; }
 
-  /* tron-fx hover accents */
-  .team-grid:hover .member:not(:hover) { border-color: var(--hair); }
-  .member:hover .member-role { color: var(--accent); }
+  /* contact */
+  .team-cta { padding-bottom: clamp(64px, 9vw, 120px); }
+  .cta-band {
+    border: 1px solid color-mix(in oklab, var(--accent-2) 30%, transparent); border-radius: var(--r-lg);
+    padding: clamp(28px, 4vw, 48px);
+    background: radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--accent-2) 10%, transparent), transparent 60%),
+                color-mix(in oklab, var(--bone) 60%, transparent);
+  }
+  .cta-band h2 { font-family: "Orbitron", var(--font-sans); font-weight: 600; font-size: clamp(26px, 3vw, 38px); margin: 0; }
+  .cta-band p { color: var(--ink-2); font-size: 17px; margin: 12px 0 0; max-width: 60ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 </style>
-<link rel="stylesheet" href="../assets/css/tron.css?v=20261218-0231" />
-<link rel="stylesheet" href="../assets/css/install-button.css?v=20261218-0231" />
-<link rel="stylesheet" href="../assets/css/site-footer.css?v=20261218-0231" />
+<link rel="stylesheet" href="../assets/css/tron.css?v=20261218-0304" />
+<link rel="stylesheet" href="../assets/css/install-button.css?v=20261218-0304" />
+<link rel="stylesheet" href="../assets/css/site-footer.css?v=20261218-0304" />
 <link rel="alternate" type="text/html" href="/text/team.html" title="Text-only edition" />
 <noscript id="om-text-redirect"><meta http-equiv="refresh" content="0;url=/text/team.html"/></noscript>
 </head>
@@ -173,71 +173,111 @@
 <div class="void-haze"></div>
 
 <header id="site-nav"></header>
-<script src="../assets/js/site-nav.js?v=20261218-0231"></script><!-- loaded here, not at the end, so the nav is in place before first paint and nothing below it shifts -->
+<script src="../assets/js/site-nav.js?v=20261218-0304"></script><!-- loaded here, not at the end, so the nav is in place before first paint and nothing below it shifts -->
 <main id="main">
-
-<div class="wrap crumb">
-  <a href="../index.html">Flynn</a> &nbsp;/&nbsp; Team
-</div>
-
-<section class="page-head" data-screen-label="01 Team hero">
-  <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>The team behind Flynn · FLYNNCOMM, LLC</span>
-    <h1 class="h-display" style="font-size: clamp(44px, 6vw, 92px);">Built by people who refuse to <em>move the line.</em></h1>
-    <p class="lede">A small, senior team building deterministic intelligence for the equipment the world runs on — from the factory floor to the deep field. No dashboards-first detours, no adaptive baselines that learn to accept a fault. Just detection that holds.</p>
+  <div class="wrap crumb">
+    <a href="../index.html">Flynn</a> &nbsp;/&nbsp; Team
   </div>
-</section>
 
-<section data-screen-label="02 The founders">
-  <div class="wrap">
-    <div class="team-grid">
-
-      <!-- Tripp Josserand-Austin -->
-      <article class="member">
-        <div class="ph-slot">
-          <!-- Headshot: drop a square photo at assets/img/team/tripp-josserand-austin.jpg and
-               replace this comment with:
-               <img class="ph-img" src="../assets/img/team/tripp-josserand-austin.jpg" alt="Tripp Josserand-Austin" loading="lazy" /> -->
-          <div class="ph-mono"><span class="ini">TJ</span><span class="ph-tag">Headshot</span></div>
-        </div>
-        <div class="member-body">
-          <div class="member-role">Founder · CEO</div>
-          <h2 class="member-name">Tripp Josserand-Austin</h2>
-          <p class="member-bio">Conceived Flynn and the locked-baseline thesis behind it. Sets product direction and carries the company from first principle to first pilot.</p>
-        </div>
-      </article>
-
-      <!-- John Josserand -->
-      <article class="member">
-        <div class="ph-slot">
-          <!-- Headshot: drop a square photo at assets/img/team/john-josserand.jpg and
-               replace this comment with:
-               <img class="ph-img" src="../assets/img/team/john-josserand.jpg" alt="John Josserand" loading="lazy" /> -->
-          <div class="ph-mono"><span class="ini">JJ</span><span class="ph-tag">Headshot</span></div>
-        </div>
-        <div class="member-body">
-          <div class="member-role">Strategic Advisor</div>
-          <h2 class="member-name">John Josserand</h2>
-          <p class="member-bio">Owns the path to market — pairing Flynn with the operators, OEMs, and programs where zero-latency detection changes the economics.</p>
-        </div>
-      </article>
-
+  <section class="page-head" data-screen-label="01 Team hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>The team behind Flynn · FLYNNCOMM, LLC</span>
+      <h1 class="h-display team-title">Built by people who <br class="br-wide" />refuse to <em>move the line.</em></h1>
+      <p class="lede">FLYNNCOMM brings deterministic, on-device equipment-health intelligence to industrial systems. Its flagship technology, Flynn, detects developing anomalies without cloud dependencies, pretrained models, or historical failure data.</p>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="team-sec" aria-labelledby="founder-h" data-screen-label="02 Founder">
+    <div class="wrap">
+      <h2 class="sec-label" id="founder-h">Founder</h2>
+      <article class="person founder">
+        <div class="ph has-photo"><span class="ini" aria-hidden="true">TJ</span><picture><source type="image/webp" srcset="../assets/img/team/tripp-josserand-austin.webp" /><img class="ph-img" src="../assets/img/team/tripp-josserand-austin.jpg" width="900" height="1125" fetchpriority="high" decoding="async" alt="Portrait of Tripp Josserand-Austin" style="object-position: 50% 26%;" /></picture></div>
+        <div class="person-body">
+          <div class="person-role">Founder · CEO</div>
+          <h3 class="person-name">Tripp <span class="nw">Josserand-Austin</span></h3>
+          <div class="person-org">FLYNNCOMM · EntroMorphic</div>
+          <p class="person-bio">Tripp founded FLYNNCOMM and EntroMorphic, and conceived Flynn and the locked-baseline approach behind it. He brings three decades of experience spanning risk management, systems and process automation, and large-scale infrastructure development, including work with Google and Microsoft.</p>
+          <ul class="tags" aria-label="Focus areas">
+            <li>Risk management</li><li>Systems &amp; process automation</li><li>Large-scale infrastructure</li>
+          </ul>
+          <a class="li-link" href="https://www.linkedin.com/in/anjaustin/" rel="noopener" aria-label="Tripp Josserand-Austin on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="team-sec" aria-labelledby="crew-h" data-screen-label="03 Leadership and advisors">
+    <div class="wrap">
+      <h2 class="sec-label" id="crew-h">Leadership and advisors</h2>
+      <div class="crew">
+        <article class="person">
+          <div class="ph has-photo"><span class="ini" aria-hidden="true">PD</span><picture><source type="image/webp" srcset="../assets/img/team/philip-donegan.webp" /><img class="ph-img" src="../assets/img/team/philip-donegan.jpg" width="394" height="394" loading="lazy" decoding="async" alt="Portrait of Philip Donegan" style="object-position: 50% 38%;" /></picture></div>
+          <div class="person-body">
+            <div class="person-role">Chief Operating Officer</div>
+            <h3 class="person-name">Philip Donegan</h3>
+            <p class="person-bio">A serial software entrepreneur who has built and sold two software companies and leads two more today. Phil runs FLYNNCOMM's operations: the systems, process and execution that carry Flynn from pilot to production.</p>
+            <ul class="tags" aria-label="Focus areas"><li>Two companies built &amp; sold</li><li>Operations</li></ul>
+            <a class="li-link" href="https://www.linkedin.com/in/doneganphilip/" rel="noopener" aria-label="Philip Donegan on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+          </div>
+        </article>
+        <article class="person">
+          <div class="ph has-photo"><span class="ini" aria-hidden="true">MA</span><picture><source type="image/webp" srcset="../assets/img/team/maxine-aitkenhead.webp" /><img class="ph-img" src="../assets/img/team/maxine-aitkenhead.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Portrait of Maxine Aitkenhead" style="object-position: 50% 40%;" /></picture></div>
+          <div class="person-body">
+            <div class="person-role">SVP of Business Development</div>
+            <h3 class="person-name">Maxine Aitkenhead</h3>
+            <p class="person-bio">CEO of Gets Stuff Done, a revenue-operations firm. Maxine leads FLYNNCOMM's business development, building the relationships that take Flynn into energy, industrial OEMs, robotics and space.</p>
+            <ul class="tags" aria-label="Focus areas"><li>Revenue operations</li><li>Business development</li></ul>
+            <a class="li-link" href="https://www.linkedin.com/in/maxineait/" rel="noopener" aria-label="Maxine Aitkenhead on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+          </div>
+        </article>
+        <article class="person">
+          <div class="ph has-photo"><span class="ini" aria-hidden="true">JJ</span><picture><source type="image/webp" srcset="../assets/img/team/john-josserand.webp" /><img class="ph-img" src="../assets/img/team/john-josserand.jpg" width="299" height="299" loading="lazy" decoding="async" alt="Portrait of John Josserand" style="object-position: 50% 32%;" /></picture></div>
+          <div class="person-body">
+            <div class="person-role">Advisor</div>
+            <h3 class="person-name">John Josserand</h3>
+            <p class="person-bio">An industrial entrepreneur with two exits: Industrial Mobility, acquired by Turner Industries, and InCite Logix, acquired by Mundy Companies. John advises FLYNNCOMM on industrial markets and go-to-market strategy.</p>
+            <ul class="tags" aria-label="Focus areas"><li>Two exits</li><li>Industrial services</li></ul>
+            <a class="li-link" href="https://www.linkedin.com/in/johnjosserand/" rel="noopener" aria-label="John Josserand on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-sec" aria-labelledby="origin-h" data-screen-label="04 Origin">
+    <div class="wrap">
+      <div class="origin">
+        <h2 class="sec-label" id="origin-h">Where Flynn comes from</h2>
+        <p class="origin-lead">Flynn was developed at EntroMorphic, an independent research lab focused on computational intelligence, mathematical discovery, and deterministic embedded systems.</p>
+        <p class="origin-body">The lab's research spans theory, experimentation, and validation, and its most promising technologies graduate into standalone companies. FLYNNCOMM is the first, and owns Flynn outright.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-sec team-cta" aria-labelledby="cta-h" data-screen-label="05 Contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="cta-h">Talk to the team.</h2>
+        <p>Pilots, OEM licensing, investment, or a hard monitoring problem: start with an email.</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:tripp@inlikeflynn.io">tripp@inlikeflynn.io <span class="arrow">→</span></a>
+          <a class="btn ghost" href="whitepaper.html">Read the whitepaper</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer" id="site-footer"><canvas id="grid-bg"></canvas></footer>
 
-<script src="../assets/js/site-footer.js?v=20261218-0231" defer></script>
-<script src="../assets/js/tron-fx.js?v=20261218-0231" defer></script>
+<script src="../assets/js/site-footer.js?v=20261218-0304" defer></script>
+<script src="../assets/js/tron-fx.js?v=20261218-0304" defer></script>
 
 <!-- Volumetric grid void (three.js) -->
 <script>window.FLYNN_GRID_CONFIG = { variant: 'industries' };</script>
-<script src="../assets/js/three.min.js?v=20261218-0231" integrity="sha384-/u4u+Ijbhde/71vWPbEe58CfaJxCGyPsWmq0hDD7sRTRps602/ButrceSyR5FmAA" defer></script>
-<script src="../assets/js/grid-void.js?v=20261218-0231" defer></script>
-<script src="../assets/js/install-button.js?v=20261218-0231" defer></script>
-<script src="../assets/js/sw-register.js?v=20261218-0231" defer></script>
+<script src="../assets/js/three.min.js?v=20261218-0304" integrity="sha384-/u4u+Ijbhde/71vWPbEe58CfaJxCGyPsWmq0hDD7sRTRps602/ButrceSyR5FmAA" defer></script>
+<script src="../assets/js/grid-void.js?v=20261218-0304" defer></script>
+<script src="../assets/js/install-button.js?v=20261218-0304" defer></script>
+<script src="../assets/js/sw-register.js?v=20261218-0304" defer></script>
 </body>
 </html>
