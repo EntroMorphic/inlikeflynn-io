@@ -39,8 +39,10 @@ Design project for visual review. The mirror never leads:
 3. **After each push,** copy every changed file from `site/` into the Design project's
    `project/` folder, byte for byte (cache stamps included). Sync runs one way only.
 
-The Design project keeps its own `archive/` (old drafts, source uploads) and a
-`github.md` sync log; neither comes back into the repo.
+The repo's `archive/` is mirrored the same way, to `project/archive/`. Tooling and
+docs (`scripts/`, `docs/`, `.github/`, the root Markdown files) stay in the repo only.
+The Design archive also holds old drafts and source uploads that are too large for
+this repo, and the project keeps a `github.md` sync log; neither comes back here.
 
 ## Commits and deploys
 
