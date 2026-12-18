@@ -67,7 +67,8 @@ assets/
   audio/
     music/              In-game soundtrack (synthwave)
     sfx/                In-game sound effects
-scripts/                bump-cache.mjs (cache stamps + sitemap), three-subset.mjs
+scripts/                bump-cache.mjs (cache stamps + sitemap), three-subset.mjs,
+                        text-parity.mjs (text edition check), social/og-card.html
 docs/                   TECH-DEBT.md (audit log and resolutions)
 legacy_files/           Docs, backups, explorations, screenshots — not served, git-ignored
 .github/                CI workflow, issue/PR templates, CODEOWNERS
@@ -154,7 +155,8 @@ version tag (e.g. `grid-void.js?v=20260604-1530`); bumping the tag forces a fres
 fetch. Run `node scripts/bump-cache.mjs` right before committing: it re-stamps every
 HTML page, the `var V` constants in `site-nav.js` / `site-footer.js` and `VERSION` in
 `sw.js`, and moves each changed page's `<lastmod>` in `sitemap.xml` to today. CI
-fails if those stamps disagree or if a three.js SRI hash doesn't match the file.
+fails if those stamps disagree, if a three.js SRI hash doesn't match the file, or if
+the text edition has drifted from the rich pages.
 
 ---
 

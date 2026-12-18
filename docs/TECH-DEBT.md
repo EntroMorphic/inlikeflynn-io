@@ -16,6 +16,8 @@ subset, and a sentence-level parity check between each page and its text edition
 | Third-party origins at runtime | Google Fonts (2 hosts) | none |
 | axe violations (rich pages) | landmark-one-main, region, image-redundant-alt, heading-order, scrollable-region-focusable | none |
 | html-validate errors | 3 kinds | 0 (2 advisory warnings, kept on purpose) |
+| Lighthouse, desktop (performance · accessibility · best practices · SEO) | not measured | 100 · 100 · 100 · 100 on every page (the 404 page scores 66 on SEO by design: it is marked noindex) |
+| Lighthouse, mobile performance (slow 4G, 4× CPU, software WebGL) | not measured | 81–98; the remaining cost is the 3D background, kept by decision |
 
 The "before" font figure is an estimate: Google Fonts' own subsetting was
 approximated with Fontsource files, since the font CDN wasn't reachable from the
@@ -25,9 +27,9 @@ audit environment.
 
 | # | Finding | Resolution |
 |---|---|---|
-| 1 | "Patent-pending" appears in copy | Left as is, by decision. |
-| 2 | Copy promised "published test vectors" that are not public | Reworded: test vectors are available to evaluators, and source to certifying authorities, under NDA (home, validation, whitepaper, and their text editions). |
-| 3 | Game credits read © EntroMorphic while the LICENSE assigns the site, game included, to FLYNNCOMM, LLC | Left as is until the transfer paperwork is complete. Update the credits then. |
+| 1 | "Patent-pending" in the Why Flynn copy | Removed from the page, its text edition and its meta description. |
+| 2 | Test-vector wording didn't say how evaluators get access | Reworded: test vectors are available to evaluators, and source to certifying authorities, under NDA (home, validation, whitepaper, and their text editions). |
+| 3 | Game credit line due for an update | Scheduled for a later pass. |
 | 4 | Full three.js r149 (593 KB raw) on every page | Replaced with a 35-class subset built by `scripts/three-subset.mjs` (428 KB raw, 109 KB gzip). Pixel diff against the full build: identical on three pages; home differs only within the same frame-to-frame noise two full-build runs show. New SRI hash on all 10 tags; CI now checks it. |
 | 5 | Logo PNG was 131 KB and fetched twice (nav + footer at different URLs) | Rebuilt from the live artwork as a palette PNG (28.5 KB, ~39 dB PSNR, visually identical), plus a 96 px version for the nav and 404 page. Game and footer share one URL and stamp, so it downloads once. |
 | 6 | Background animation cost (8–17% of script time at 4× CPU throttle) | Kept, by decision. |
@@ -45,6 +47,13 @@ audit environment.
 | 18 | Game code (≈99 KB) loaded on every page view | Split into `grid-void.js` (grid + loader) and `grid-game.js` (game, 50 KB), loaded on first unlock behind an arcade-style boot HUD with live progress. The same instance is reused for the rest of the visit; on other pages the service worker serves it from cache. |
 | 19 | Text edition drifting from the rich pages | Parity check run on all 10 pairs. Fixed the roadmap availability line, the tiers comparison labels, and added photo notes to the field note. |
 | 20 | Found during verification: the 404 page's "now playing" card rendered as unstyled text in the bottom-left corner, because its styles live in `tron.css`, which the self-contained 404 page doesn't load | The card's styles are inlined in the 404 page. |
+| 21 | Link-preview image and app-install screenshots still showed an old tagline ("Telemetry talks.") | Preview card re-rendered from a new source template (`scripts/social/og-card.html`) in the site's own fonts; screenshots are fresh captures of the home page. The preview URL now carries the cache stamp, so link scrapers pick up future changes. |
+| 22 | The 404 page plays music with no way to pause it | A Sound toggle sits in the lower-left corner: keyboard-accessible, remembered across visits. Tabbing through the page no longer starts the music. |
+| 23 | Nothing caught text-edition drift between audits | `scripts/text-parity.mjs` runs in CI, with intentional differences listed in `scripts/text-parity.ignore`. |
+| 24 | Revision tags still read November after December copy changes | Footer, home-page whitepaper chip and whitepaper header now read December 2026. |
+| 25 | Layout shift on every page (CLS 0.093): the nav was injected at the end of the page, and the bold, heading and mono fonts arrived after first paint | The nav script now loads right after its placeholder, and the four above-the-fold font files are preloaded. CLS is 0 on every page. |
+| 26 | End-of-page scripts blocked parsing; two decorative "install" gems each built a WebGL bloom pipeline during page load and kept drawing when off screen | Page scripts are `defer`red (same order, after parsing). The gems start when the browser is idle and the gem is near the screen, fade in, and pause when scrolled away. |
+| 27 | `/favicon.ico` returned 404 (text edition pages name no icon, and bots ask for it anyway) | Added a root `favicon.ico` and icon links on the text pages. |
 
 ## Deliberately not done
 

@@ -66,6 +66,20 @@ jobs:
             exit 1
           fi
 
+      - name: Text edition in step with the rich pages
+        run: node scripts/text-parity.mjs
+
+      - name: No patent claims
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Patent language stays off the site until an application is on file.
+          if grep -rniE 'patent' --include='*.html' --include='*.js' --include='*.json' --include='*.webmanifest' --exclude-dir=legacy_files --exclude-dir=.git . ; then
+            echo "::error::Patent language found. Remove it, or update this check once an application is filed."
+            exit 1
+          fi
+          echo "No patent claims."
+
       - name: No dead placeholder links
         shell: bash
         run: |

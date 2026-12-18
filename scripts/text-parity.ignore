@@ -1,0 +1,104 @@
+# Accepted differences between rich pages and the text edition (scripts/text-parity.mjs).
+# One per line: "<file> > <normalized sentence>". Lines starting with # are comments.
+# Regenerate with: node scripts/text-parity.mjs --baseline  (then review the diff!)
+
+404.html > signal lost 404
+index.html > 10,000 instances 12 features
+index.html > 120 hours 5 seeds × 24 hours
+index.html > 336 hours environmental and process-control signals
+index.html > cwru benchmark 27 fault pairs
+index.html > dec 2026 embedded anomaly detection bare-metal 8,480 bytes
+index.html > fp hour 0.074 0.080
+index.html > implemented in code entering pilots
+index.html > nasa ims bearing dataset 30+ days 4 bearings 8 channels
+index.html > near-zero swap-c size, weight, power, and cost for embedded systems from the factory floor to deep space
+index.html > request discovery call
+index.html > sr 1 khz
+index.html > start a conversation
+index.html > talk to engineering
+index.html > today available now
+pages/industries.html > 01 automotive 02 consumer electronics 03 sea, air and space 04 healthcare and life sciences 05 industrial robotics
+pages/industries.html > calibration 1,700 samples
+pages/industries.html > footprint 8,480 bytes
+pages/roadmap.html > the flynn roadmap
+pages/tiers.html > flynn tiers and engagement
+pages/tiers.html > tiers and engagement
+pages/two-birds-one-stone.html > "we took on this high-risk, high-reward challenge and are proud of the milestones we reached along the way." katalyst ceo
+pages/two-birds-one-stone.html > flynn whitepapers two birds
+pages/whitepaper.html > 0 fp 120 h
+pages/whitepaper.html > 0.074 0.080 fp/h
+pages/whitepaper.html > 10,000 instances 12 features
+pages/whitepaper.html > 27 fault pairs default operating point
+pages/whitepaper.html > 30+ days 8 channels both failing bearings caught
+pages/whitepaper.html > 336 hours across environmental signals
+pages/whitepaper.html > 5 seeds bounded <0.025/h at 95% ci
+pages/whitepaper.html > adjacent channels registered the same fault at proportionally lower magnitude correct severity ranking, no false positives
+pages/whitepaper.html > bearing vibration (cwru)
+pages/whitepaper.html > synthetic soak (vibration)
+pages/whitepaper.html > ~17 day lead
+text/index.html > 0 false positives
+text/index.html > 0.074 0.080 false positives per hour
+text/index.html > 10,000 instances, 12 features
+text/index.html > 120 hours, 5 seeds × 24 hours
+text/index.html > 27 fault pairs (inner race, ball, outer race × 3 severities), default operating point
+text/index.html > 30+ days, 4 bearings, 8 channels
+text/index.html > 336 hours of environmental and process-control signals
+text/index.html > bearing vibration cwru benchmark
+text/index.html > enrollment 1,700 samples
+text/index.html > false positives 0 120 h
+text/index.html > footprint 8,480 bytes
+text/index.html > full tier comparison
+text/index.html > heap allocations 0
+text/index.html > lead time ~17 days failing bearings 2 2
+text/index.html > precision 0.988 recall 0.996 f1 0.992
+text/index.html > read the whitepaper tripp@inlikeflynn.io
+text/index.html > run-to-failure nasa ims bearing dataset
+text/index.html > same source, same flags, no per-domain configuration
+text/index.html > size 8,480 b
+text/two-birds-one-stone.html > [photo] katalyst space technologies link servicing spacecraft
+text/two-birds-one-stone.html > [photo] neil gehrels swift observatory reentry expected later this year
+text/two-birds-one-stone.html > tripp@inlikeflynn.io read the flynn whitepaper
+text/validation.html > enrollment 1,700 samples
+text/validation.html > false positives 0 120 h
+text/validation.html > footprint 8,480 bytes
+text/validation.html > heap allocations 0
+text/whitepaper.html > 0 false positives
+text/whitepaper.html > 0.074 0.080 false positives per hour
+text/whitepaper.html > 10,000 instances, 12 features
+text/whitepaper.html > 120 hours, 5 seeds × 24 hours
+text/whitepaper.html > 27 fault pairs (inner race, ball, outer race × 3 severities), default operating point
+text/whitepaper.html > 30+ days, 4 bearings, 8 channels
+text/whitepaper.html > 336 hours of environmental and process-control signals
+text/whitepaper.html > 95% ci ceiling < 0.025/h
+text/whitepaper.html > adjacent healthy-bearing channels registered the same developing fault at proportionally lower magnitude cross-channel sensitivity with correct severity ranking, not a false positive
+text/whitepaper.html > bearing vibration cwru benchmark
+text/whitepaper.html > electrical grid stability
+text/whitepaper.html > fewer than two alerts per day compatible with normal shift-cycle review
+text/whitepaper.html > for pilot programs, oem licensing, or enterprise deployment conversations: tripp@inlikeflynn.io
+text/whitepaper.html > full protocols and metrics
+text/whitepaper.html > full tier comparison
+text/whitepaper.html > lead time ~17 days failing bearings 2 2
+text/whitepaper.html > precision 0.988 recall 0.996 f1 0.992
+text/whitepaper.html > run-to-failure nasa ims bearing dataset
+text/whitepaper.html > same source, same flags, no per-domain configuration
+text/whitepaper.html > soak synthetic vibration
+text/why-flynn.html > 0 false positives
+text/why-flynn.html > 17 days advance warning
+text/why-flynn.html > 5 signal domains
+text/why-flynn.html > 8,480 b full footprint
+text/why-flynn.html > bearing-fault detection, cwru benchmark, default operating point (flynn v1)
+text/why-flynn.html > embedded anomaly detection bare-metal 2026
+text/why-flynn.html > full validation set read the whitepaper
+text/why-flynn.html > how it differs
+text/why-flynn.html > see what flynn hears flynncomm, llc
+text/why-flynn.html > the economics of one incident
+why-flynn.html > 02 the failure modes
+why-flynn.html > bearing-fault detection flynn v1, cwru
+why-flynn.html > flynncomm why flynn embedded anomaly detection 2026
+why-flynn.html > inlikeflynn.io flynncomm, llc
+why-flynn.html > on the device
+why-flynn.html > run-to-failure nasa ims bearing 17-day advance warning
+why-flynn.html > s ize 8,480 b w eight zero p ower bare-metal c ost $0 added hardware
+why-flynn.html > see what flynn hears inlikeflynn.io
+why-flynn.html > self-calibrating, offline, deterministic with no added hardware, inside equipment already being manufactured
+why-flynn.html > sensors transmit cloud models return

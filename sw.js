@@ -12,7 +12,7 @@
    ========================================================================== */
 'use strict';
 
-var VERSION = '20261218-0107';
+var VERSION = '20261218-0214';
 var CACHE = 'flynn-' + VERSION;
 
 // Offline app shell — every LOCAL asset the home page needs to render the full
@@ -42,6 +42,7 @@ var OFFLINE_URLS = [
   '/assets/img/flynn-logo.png' + V,
   '/assets/img/flynn-logo-96.png' + V,
   '/assets/fonts/share-latin-400-normal.woff2',
+  '/assets/fonts/share-latin-700-normal.woff2',
   '/assets/fonts/share-tech-latin-400-normal.woff2',
   '/assets/fonts/share-tech-mono-latin-400-normal.woff2',
   '/assets/fonts/orbitron-latin-wght-normal.woff2'

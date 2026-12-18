@@ -15,7 +15,7 @@
   var mount = document.getElementById('site-footer');
   if (!mount) return;
 
-  var V = '20261218-0107';
+  var V = '20261218-0214';
   var root = /\/pages\//.test(location.pathname) ? '../' : '';
 
   function li(href, label) { return '<li><a href="' + href + '">' + label + '</a></li>'; }
@@ -57,7 +57,7 @@
       '</div>' +
       '<div class="footer-meta">' +
         '<span>© 2026 FLYNNCOMM, LLC · Flynn was developed by EntroMorphic and is wholly owned by FLYNNCOMM, LLC. Flynn is a trademark of FLYNNCOMM, LLC.</span>' +
-        '<span>rev. Nov 2026 · audit-ready</span>' +
+        '<span>rev. Dec 2026 · audit-ready</span>' +
       '</div>' +
     '</div>';
 

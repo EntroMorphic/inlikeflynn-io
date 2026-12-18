@@ -305,10 +305,38 @@
   }
 
   /* ---- wire up -------------------------------------------------------- */
+  // Each gem is its own small WebGL context with a bloom pipeline, so it isn't built
+  // during page load: it starts once the browser is idle and the gem is on (or near)
+  // the screen, fades in, and stops drawing whenever it scrolls out of view.
+  function whenIdle(cb) {
+    if (window.requestIdleCallback) window.requestIdleCallback(cb, { timeout: 1500 });
+    else setTimeout(cb, 200);
+  }
+  function startFx(btn) {
+    if (btn.__fxStarted) return;
+    btn.__fxStarted = true;
+    whenIdle(function () {
+      var fx = initFx(btn);
+      if (!fx) { btn.classList.add('no-fx'); return; }
+      fx.onscreen = btn.__onscreen !== false;
+      btn.__fx = fx;
+      fxList.push(fx);
+      var c = btn.querySelector('.install-fx');
+      requestAnimationFrame(function () { if (c) c.classList.add('on'); });
+    });
+  }
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var b = en.target;
+      b.__onscreen = en.isIntersecting;
+      if (b.__fx) b.__fx.onscreen = en.isIntersecting;
+      if (en.isIntersecting) startFx(b);
+    });
+  }, { rootMargin: '160px' }) : null;
+
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () { onActivate(btn); });
-    var fx = initFx(btn);
-    if (fx) fxList.push(fx); else btn.classList.add('no-fx');
+    if (io) io.observe(btn); else startFx(btn);
   });
 
   var paused = false;
@@ -319,6 +347,6 @@
     requestAnimationFrame(loop);
     var dt = Math.min(60, now - last); last = now;
     if (paused || !fxList.length) return;
-    for (var i = 0; i < fxList.length; i++) fxList[i].render(dt);
+    for (var i = 0; i < fxList.length; i++) if (fxList[i].onscreen) fxList[i].render(dt);
   })(last);
 })();

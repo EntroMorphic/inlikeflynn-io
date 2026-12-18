@@ -1219,19 +1219,88 @@
   // Browsers block audio until a user gesture, so try immediately; if that's
   // refused, arm a one-shot starter on the first real interaction. The card is
   // suppressed until playback is actually confirmed (no silent-card flash).
-  if (cfg.autoMusic && musicOn) {
-    startMusic();
-    hideNowPlaying();                          // suppress premature card; show only once audio is confirmed
-    setTimeout(() => {
-      if (musicEl && !musicEl.paused) { showNowPlaying(nowPlaying); return; }   // autoplay allowed
-      const evs = ['pointerdown', 'keydown', 'touchstart', 'click'];
-      const cleanup = () => evs.forEach((ev) => window.removeEventListener(ev, go, true));
-      function go() {
-        cleanup();
-        if (musicEl && musicEl.paused) { musicEl.play().then(() => showNowPlaying(nowPlaying)).catch(() => {}); }
-        else { showNowPlaying(nowPlaying); }
+  // A visible Sound toggle sits in the lower-left corner whenever a page auto-plays
+  // (WCAG 1.4.2: audio that starts on its own needs a way to pause it). The choice is
+  // remembered in the same 'flynn-music' key the game's music button uses.
+  if (cfg.autoMusic) {
+    const evs = ['pointerdown', 'keydown', 'touchstart', 'click'];
+    const QUIET_KEYS = ['Tab', 'Shift', 'Escape', 'Alt', 'Control', 'Meta'];
+    let armed = false, hooked = false;
+    const isPlaying = () => !!(musicEl && !musicEl.paused && musicOn);
+
+    if (!document.getElementById('gv-sound-css')) {
+      const st = document.createElement('style');
+      st.id = 'gv-sound-css';
+      st.textContent =
+        '.gv-sound{position:fixed;left:18px;bottom:18px;z-index:9993;display:inline-flex;align-items:center;gap:9px;' +
+        'padding:9px 14px 9px 12px;border-radius:999px;cursor:pointer;' +
+        'font:400 11px/1 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;' +
+        'color:#cfe9f3;background:rgba(6,10,17,.82);border:1px solid rgba(71,216,255,.35);' +
+        'box-shadow:0 6px 24px rgba(0,0,0,.45);transition:border-color .2s,color .2s}' +
+        '.gv-sound:hover{border-color:rgba(71,216,255,.8);color:#fff}' +
+        '.gv-sound:focus-visible{outline:2px solid #47d8ff;outline-offset:3px}' +
+        '.gv-sound svg{width:15px;height:15px;flex:none}' +
+        '.gv-sound .gv-wave{opacity:.25;transition:opacity .2s}' +
+        '.gv-sound[aria-pressed="true"] .gv-wave{opacity:1}' +
+        '.gv-sound .gv-state{color:#7f93a1}' +
+        '.gv-sound[aria-pressed="true"] .gv-state{color:#47d8ff}';
+      document.head.appendChild(st);
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gv-sound';
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/>' +
+        '<path class="gv-wave" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>' +
+      '</svg>Sound <span class="gv-state" aria-hidden="true">off</span>';
+    const stateEl = btn.querySelector('.gv-state');
+    function render() {
+      const on = isPlaying();
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      stateEl.textContent = on ? 'on' : 'off';
+    }
+    function hook() {
+      if (hooked || !musicEl) return;
+      hooked = true;
+      ['play', 'playing', 'pause', 'ended'].forEach((ev) => musicEl.addEventListener(ev, render));
+    }
+    function disarm() { if (armed) { armed = false; evs.forEach((ev) => window.removeEventListener(ev, go, true)); } }
+    function go(e) {
+      if (e && e.target && e.target.closest && e.target.closest('.gv-sound')) return;   // the toggle decides for itself
+      if (e && e.type === 'keydown' && QUIET_KEYS.includes(e.key)) return;              // keyboard navigation stays silent
+      disarm();
+      if (!musicOn) return;
+      if (musicEl && musicEl.paused) { musicEl.play().then(() => showNowPlaying(nowPlaying)).catch(() => {}); }
+      else { showNowPlaying(nowPlaying); }
+    }
+    btn.addEventListener('click', () => {
+      disarm();
+      if (isPlaying()) {
+        musicOn = false;
+        try { localStorage.setItem('flynn-music', 'off'); } catch (e) {}
+        stopMusic();
+      } else {
+        musicOn = true;
+        try { localStorage.setItem('flynn-music', 'on'); } catch (e) {}
+        if (!musicEl || !musicEl.src) startMusic();
+        else { musicFadeId++; musicEl.volume = MUSIC_VOL; musicEl.play().then(() => showNowPlaying(nowPlaying)).catch(() => {}); }
+        hook();
       }
-      evs.forEach((ev) => window.addEventListener(ev, go, true));
-    }, 250);
+      render();
+    });
+    document.body.appendChild(btn);
+    render();
+
+    if (musicOn) {
+      startMusic();
+      hook();
+      hideNowPlaying();                          // suppress premature card; show only once audio is confirmed
+      setTimeout(() => {
+        if (musicEl && !musicEl.paused) { showNowPlaying(nowPlaying); render(); return; }   // autoplay allowed
+        armed = true;
+        evs.forEach((ev) => window.addEventListener(ev, go, true));
+      }, 250);
+    }
   }
 })();

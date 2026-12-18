@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  Source for assets/img/og-flynn.png (the link-preview card on LinkedIn, Slack, X, iMessage…).
+  Edit the copy here, then render at exactly 1200×630:
+
+      npx playwright screenshot --viewport-size=1200,630 scripts/social/og-card.html /tmp/og.png
+
+  and recompress into assets/img/og-flynn.png (any PNG optimizer; keep it under ~150 KB).
+  Uses the site's own self-hosted fonts and logo, so it always matches the live hero.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Flynn social card</title>
+<style>
+  @font-face { font-family: "Orbitron"; font-weight: 400 900; src: url("../../assets/fonts/orbitron-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Share Tech Mono"; src: url("../../assets/fonts/share-tech-mono-latin-400-normal.woff2") format("woff2"); }
+  :root { --cyan: oklch(0.88 0.16 200); --orange: oklch(0.76 0.21 48); --ink: #eef3f7; --mid: #8fa3b1; }
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    background:
+      radial-gradient(70% 90% at 38% 0%, rgba(22,44,64,0.55), transparent 70%),
+      radial-gradient(40% 55% at 80% 50%, rgba(20,60,80,0.25), transparent 70%),
+      #04070c;
+    font-family: "Share Tech Mono", monospace; color: var(--ink);
+  }
+  /* receding grid floor, like the site's grid void */
+  .floor {
+    position: absolute; left: -900px; right: -900px; top: 470px; height: 900px;
+    background-image:
+      linear-gradient(to right, rgba(71,216,255,0.42) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, rgba(71,216,255,0.42) 1.5px, transparent 1.5px);
+    background-size: 90px 90px; background-position: center top;
+    transform: perspective(420px) rotateX(76deg); transform-origin: 50% 0%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+  }
+  .horizon { position: absolute; left: 0; right: 0; top: 470px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(71,216,255,0.45) 30%, rgba(71,216,255,0.45) 70%, transparent); }
+  .copy { position: absolute; left: 88px; top: 128px; white-space: nowrap; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 22px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--cyan); }
+  .eyebrow i { width: 11px; height: 11px; background: var(--orange); transform: rotate(45deg); flex: none;
+    box-shadow: 0 0 12px color-mix(in oklab, var(--orange) 70%, transparent); }
+  h1 { margin: 30px 0 0; font-family: "Orbitron", sans-serif; font-weight: 600; font-size: 68px; line-height: 1.08; letter-spacing: 0.005em;
+    text-shadow: 0 0 22px color-mix(in oklab, var(--cyan) 35%, transparent), 0 0 60px color-mix(in oklab, var(--cyan) 18%, transparent); }
+  h1 em { font-style: normal; color: var(--cyan);
+    text-shadow: 0 0 18px color-mix(in oklab, var(--cyan) 70%, transparent), 0 0 48px color-mix(in oklab, var(--cyan) 40%, transparent); }
+  .spec { margin-top: 30px; font-size: 22px; letter-spacing: 0.06em; color: var(--mid); }
+  .spec b { color: var(--orange); font-weight: 400; padding: 0 12px; }
+  .bar { margin-top: 26px; width: 560px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--cyan), var(--orange)); }
+  .logo { position: absolute; left: 830px; top: 150px; width: 256px; height: 256px;
+    filter: drop-shadow(0 0 22px rgba(71,216,255,0.45)) drop-shadow(0 0 60px rgba(71,216,255,0.20)); }
+  .url { position: absolute; right: 64px; bottom: 40px; font-size: 22px; letter-spacing: 0.14em; color: var(--ink); opacity: 0.85; }
+</style>
+</head>
+<body>
+  <div class="floor"></div>
+  <div class="horizon"></div>
+  <div class="copy">
+    <div class="eyebrow"><i></i>Embedded anomaly detection</div>
+    <h1>Equipment talks.<br /><em>Flynn listens.</em></h1>
+    <div class="spec">8,480 bytes<b>·</b>bare-metal<b>·</b>deterministic<b>·</b>auditable</div>
+    <div class="bar"></div>
+  </div>
+  <img class="logo" src="../../assets/img/flynn-logo.png" width="256" height="256" alt="" />
+  <div class="url">inlikeflynn.io</div>
+</body>
+</html>

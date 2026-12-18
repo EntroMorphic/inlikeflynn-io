@@ -44,7 +44,8 @@ game's audio buffers.
                         three.min.js (three r149 subset), nav/footer injectors, …
     anim/               embedded SVG animations
     img/  audio/{music,sfx}/
-  scripts/              bump-cache.mjs, three-subset.mjs
+  scripts/              bump-cache.mjs, three-subset.mjs, text-parity.mjs (+ .ignore),
+                        social/og-card.html (source of the link-preview image)
   docs/                 TECH-DEBT.md
 ```
 
@@ -59,6 +60,8 @@ every push and must be green before the change is considered done:
 - lychee link and local-asset check (root pages, `pages/`, `text/`, `assets/anim/`)
 - cache stamps agree across HTML, `sw.js`, `site-nav.js` and `site-footer.js`
 - every three.js SRI hash matches `assets/js/three.min.js`
+- the text edition says what the rich pages say (`scripts/text-parity.mjs`)
+- no patent language anywhere on the site
 - no `href="#"` placeholder links
 
 Use [Conventional Commits](https://www.conventionalcommits.org) for messages
@@ -83,7 +86,20 @@ don't move a page's `lastmod`; adjust it by hand if that change matters to searc
 ## Copy changes
 
 Every rich page has a text-only twin in `text/`. When you change copy on a rich page,
-make the same change in its twin in the same commit.
+make the same change in its twin in the same commit. CI runs
+`node scripts/text-parity.mjs`, which compares every sentence on both sides and fails on
+anything one side has that the other lacks. Intentional differences (layout labels,
+tables the text edition writes out longhand) live in `scripts/text-parity.ignore`; if a
+new difference is deliberate, run `node scripts/text-parity.mjs --baseline` and review the
+diff of that file before committing.
+
+Don't add patent language ("patent-pending" and the like) until an application is on
+file; CI fails on it. When one is filed, remove that check from `.github/workflows/ci.yml`.
+
+The link-preview card (`assets/img/og-flynn.png`) is rendered from
+`scripts/social/og-card.html`; re-render it whenever the hero copy changes (command in
+that file). The app-install screenshots (`assets/img/screenshot-*.webp`) are plain
+captures of the home page at 1280×720 and 720×1280.
 
 ## Fonts
 
