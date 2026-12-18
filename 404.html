@@ -10,9 +10,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/share-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/orbitron-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261218-0107" />
 <style>
   /* Self-contained: a 404 can be served at any URL depth, so it must not
      depend on external stylesheets resolving. Brand tokens inlined. */
@@ -20,8 +20,8 @@
     --bg: #05080e; --ink: #e8eef4; --mid: #8aa0b0;
     --cyan: #47d8ff; --orange: #ff8a3a;
     --hair: rgba(120,180,210,0.16);
-    --mono: "Geist Mono", ui-monospace, monospace;
-    --body: "Geist", system-ui, sans-serif;
+    --mono: "Share Tech Mono Text", "Share Tech Mono", ui-monospace, monospace;
+    --body: "Share", system-ui, sans-serif;
     --display: "Orbitron", var(--body);
   }
   * { box-sizing: border-box; }
@@ -62,22 +62,52 @@
   .hint { margin-top: 16px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
   .hint b { color: var(--cyan); }
   @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* "Now playing" chyron for the auto soundtrack (mirrors tron.css, which this page doesn't load) */
+  .np-card {
+    --np-orange: oklch(0.76 0.21 48); --np-cyan: oklch(0.88 0.16 200);
+    position: fixed; right: 26px; bottom: 26px; z-index: 9992;
+    display: flex; align-items: stretch; pointer-events: none;
+    max-width: min(78vw, 340px);
+    background: linear-gradient(135deg, rgba(10,15,24,0.92), rgba(6,10,17,0.9));
+    border: 1px solid color-mix(in oklab, var(--np-cyan) 26%, transparent);
+    box-shadow: 0 8px 34px rgba(0,0,0,0.5), 0 0 30px color-mix(in oklab, var(--np-cyan) 12%, transparent);
+    opacity: 0; transform: translateX(118%);
+    transition: transform 0.55s cubic-bezier(.16,.84,.34,1), opacity 0.45s ease;
+  }
+  .np-card.show { opacity: 1; transform: translateX(0); }
+  .np-bar { width: 5px; flex: none; background: linear-gradient(180deg, var(--np-orange), color-mix(in oklab, var(--np-orange) 50%, var(--np-cyan))); box-shadow: 0 0 12px color-mix(in oklab, var(--np-orange) 60%, transparent); }
+  .np-body { padding: 11px 16px 12px 14px; min-width: 0; }
+  .np-eyebrow { display: flex; align-items: center; gap: 8px; font-family: "Share Tech Mono", var(--mono); font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; color: color-mix(in oklab, var(--np-orange) 86%, white); text-shadow: 0 0 8px color-mix(in oklab, var(--np-orange) 45%, transparent); }
+  .np-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+  .np-eq i { width: 2.5px; background: var(--np-cyan); border-radius: 1px; box-shadow: 0 0 5px color-mix(in oklab, var(--np-cyan) 55%, transparent); animation: npEq 0.7s ease-in-out infinite; }
+  .np-eq i:nth-child(1) { height: 40%; animation-delay: -0.1s; }
+  .np-eq i:nth-child(2) { height: 90%; animation-delay: -0.45s; }
+  .np-eq i:nth-child(3) { height: 60%; animation-delay: -0.25s; }
+  .np-eq i:nth-child(4) { height: 100%; animation-delay: -0.6s; }
+  @keyframes npEq { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+  .np-card:not(.show) .np-eq i { animation-play-state: paused; }
+  .np-title { font-family: var(--display); font-size: 19px; line-height: 1.12; color: #fff; letter-spacing: 0.01em; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 14px color-mix(in oklab, var(--np-cyan) 30%, transparent); }
+  .np-artist { font-family: "Share Tech Mono", var(--mono); font-size: 12px; letter-spacing: 0.08em; color: color-mix(in oklab, var(--np-cyan) 92%, white); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np-meta { font-family: "Share Tech Mono", var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: color-mix(in oklab, var(--np-cyan) 52%, transparent); margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 600px) { .np-card { right: 14px; bottom: 24px; max-width: 64vw; } .np-title { font-size: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .np-card, .np-card:not(.show) { transition: opacity 0.4s ease; transform: none; } }
 </style>
 <link rel="alternate" type="text/html" href="/text/404.html" title="Text-only edition" />
 <noscript id="om-text-redirect"><meta http-equiv="refresh" content="0;url=/text/404.html"/></noscript>
 </head>
 <body>
-<p id="om-text-edition" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Text-only edition of this page: <a href="/text/404.html">/text/404.html</a></p>
+<nav id="om-text-edition" aria-label="Text-only edition" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Text-only edition of this page: <a href="/text/404.html">/text/404.html</a></nav>
 
-<canvas id="grid-void"></canvas>
+<canvas id="grid-void" aria-hidden="true"></canvas>
 
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="/">
-      <img src="/assets/img/flynn-logo.png?v=20261123-0301" alt="Flynn" onerror="this.style.display='none'" />
+      <img src="/assets/img/flynn-logo-96.png?v=20261218-0107" width="34" height="34" alt="" onerror="this.style.display='none'" />
       <span>Get in like <span class="fl">Flynn</span>.</span>
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Primary">
       <a href="/pages/whitepaper.html">Whitepaper</a>
       <a href="/pages/validation.html">Validation</a>
       <a href="/pages/industries.html">Industries</a>
@@ -105,9 +135,9 @@
 
 <!-- progressive enhancement: the volumetric grid + auto synthwave (no game here) -->
 <script>window.FLYNN_GRID_CONFIG = { variant: 'home', noGame: true, autoMusic: true };</script>
-<script src="/assets/js/three.min.js?v=20261123-0301" integrity="sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R"></script>
-<script src="/assets/js/grid-void.js?v=20261123-0301"></script>
-<script src="/assets/js/sw-register.js?v=20261123-0301"></script>
+<script src="/assets/js/three.min.js?v=20261218-0107" integrity="sha384-/u4u+Ijbhde/71vWPbEe58CfaJxCGyPsWmq0hDD7sRTRps602/ButrceSyR5FmAA"></script>
+<script src="/assets/js/grid-void.js?v=20261218-0107"></script>
+<script src="/assets/js/sw-register.js?v=20261218-0107"></script>
 
 </body>
 </html>

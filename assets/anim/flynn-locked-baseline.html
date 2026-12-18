@@ -4,17 +4,15 @@
 <meta charset="utf-8" />
 <title>Flynn — Locked Baseline</title>
 <meta name="robots" content="noindex" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" />
+<style>@font-face{font-family:"Share Tech Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/share-tech-mono-latin-400-normal.woff2") format("woff2")}</style>
 <style>
 html,body{margin:0;height:100%;background:#05080e;overflow:hidden}
 svg{display:block;width:100%;height:100%}
-text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+text{font-family:'Share Tech Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 </style>
 </head>
 <body>
-<svg id="s" viewBox="0 0 1080 1080" preserveAspectRatio="xMidYMid meet" aria-label="Flynn enrolls a healthy baseline, locks it at plus or minus three sigma, then detects a developing fault as vibration amplitude grows">
+<svg id="s" role="img" viewBox="0 0 1080 1080" preserveAspectRatio="xMidYMid meet" aria-label="Flynn enrolls a healthy baseline, locks it at plus or minus three sigma, then detects a developing fault as vibration amplitude grows">
 <defs>
 <linearGradient id="waveGrad" gradientUnits="userSpaceOnUse" x1="0" y1="321" x2="0" y2="791">
 <stop offset="0" stop-color="#ff7e29"/><stop offset="0.1809" stop-color="#ff7e29"/>
@@ -60,7 +58,7 @@ function sig(s){return 0.54*Math.sin(s*6.28318)+0.20*Math.sin(s*6.28318*2.37+1.3
 
 var NS='http://www.w3.org/2000/svg';
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function adv(fs,ls){return fs*0.6+fs*ls}
+function adv(fs,ls){return fs*0.54+fs*ls}
 function tw(str,fs,ls){return str.length*adv(fs,ls)}
 
 /* static graticule */

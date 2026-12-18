@@ -5,11 +5,11 @@
 <meta name="description" content="The industry adopted predictive tools and downtime rose. Flynn closes both failure modes: alert fatigue and the adaptive baseline."/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link rel="canonical" href="https://inlikeflynn.io/why-flynn.html"/>
-<link rel="stylesheet" href="text.css?v=20261123-0301"/>
+<link rel="stylesheet" href="text.css?v=20261218-0107"/>
 </head><body>
 <p class="skip"><a href="#main">Skip to content</a></p>
 <header>
-<p><strong>FLYNN</strong> &mdash; FlynnComm, LLC &mdash; embedded anomaly detection &mdash; <em>text edition</em></p>
+<p><strong>FLYNN</strong> &mdash; FLYNNCOMM, LLC &mdash; embedded anomaly detection &mdash; <em>text edition</em></p>
 <nav aria-label="Flynn text edition"><p><a href="index.html">Home</a> &middot; <strong>Why Flynn</strong> &middot; <a href="validation.html">Validation</a> &middot; <a href="whitepaper.html">Whitepaper</a> &middot; <a href="tiers.html">Tiers</a> &middot; <a href="industries.html">Industries</a> &middot; <a href="roadmap.html">Roadmap</a> &middot; <a href="team.html">Team</a> &middot; <a href="two-birds-one-stone.html">Two Birds. One Stone.</a></p></nav></header>
 <hr/>
 <main id="main">
@@ -18,7 +18,7 @@
 <p>Flynn catches equipment faults days before they happen &mdash; turning emergency replacements into planned repairs, before the damage compounds.</p>
 <p>Flynn is software that lives on the chip already inside your equipment &mdash; it learns what healthy operation looks like, locks that picture permanently, and flags developing faults before they become failures. Patent-pending. Fully offline. Under 9 KB. Low, measured false-alarm rate.</p>
 <ul><li>8,480-byte binary</li><li>integer-only &middot; radiation-resilient</li><li>zero dependencies &middot; offline</li><li>$0 added hardware</li><li>deterministic to the bit</li></ul>
-<h4>Contents</h4>
+<h2 class="label">Contents</h2>
 <ul><li><a href="#verdict">01. The verdict</a></li><li><a href="#failure">02. The failure mode</a></li><li><a href="#inversion">03. The inversion</a></li><li><a href="#differs">04. How it differs</a></li><li><a href="#works">05. How it works</a></li><li><a href="#worlds">06. Many worlds</a></li><li><a href="#evidence">07. The evidence</a></li><li><a href="#changes">08. What changes</a></li></ul>
 <h2 id="verdict">01 &middot; The industry&rsquo;s own verdict: tools were adopted, downtime didn&rsquo;t improve</h2>
 <dl>
@@ -39,7 +39,7 @@
 <p><strong>Flynn refuses.</strong> Flynn locks its baseline on day one and <em>never moves it</em>. When the bearing starts to wear, Flynn sees the departure immediately &mdash; because its reference point is frozen.</p>
 <p>On NASA IMS run-to-failure data, Flynn flagged the developing fault <strong>17 days before failure</strong>. An adaptive system following that same drift would have flagged nothing.</p>
 <figure>
-<pre>
+<pre tabindex="0" role="img" aria-label="Diagram: The same fault, two architectures">
  ADAPTIVE BASELINE  --  the band moves with the fault
   peak amp
 
@@ -90,7 +90,7 @@
 </table>
 <h2 id="inversion">03 &middot; The inversion: Flynn detects and categorizes at the source</h2>
 <figure>
-<pre>
+<pre tabindex="0" role="img" aria-label="Diagram: The cloud model breaks down wherever connectivity, latency, power, or radiation break the chain">
   THE CLOUD MODEL
       [ sensor ] --&gt; [ gateway ] --&gt; ~~ network ~~ --&gt; [ model ]
                                                            |
@@ -139,7 +139,7 @@
 <p>Scheduled maintenance leaves gaps: preventive programs miss 30&ndash;40% of failures between intervals (McKinsey, 2024). Flynn scores every reading, every second &mdash; the gap between visits disappears. The baseline locks. A slow fault can never teach Flynn to accept it. Same input. Same answer. Always.</p>
 <h2 id="worlds">06 &middot; One binary, many worlds: five environments, five failure modes, one 8,480-byte detector</h2>
 <figure>
-<pre>
+<pre tabindex="0" role="img" aria-label="Diagram: Validated across five industrial signal domains with zero configuration changes">
       [ ORBIT ]  [ DRONE ]  [ VALVE ]  [ SUBSEA ]  [ IMPLANT ]
           |          |          |           |           |
           +----------+----------+-----------+-----------+
@@ -161,7 +161,7 @@
 <p>Flynn enrolls on your equipment&rsquo;s healthy signal, locks the envelope, and watches. The domain is irrelevant &mdash; <em>the signal is what matters</em>.</p>
 <p>Where maintenance access is impossible &mdash; in orbit, subsea, or inside a patient &mdash; the equipment must monitor itself. Flynn is that monitor: deterministic, integer-only, radiation-resilient, IEC 62304-aligned.</p>
 <p><strong>Near-zero SWaP-C.</strong> Every one of these worlds shares the same hard ceiling &mdash; no room, no payload mass, no power, no budget to spare. Flynn adds none of the four: it runs on the silicon already on board.</p>
-<pre>
+<pre tabindex="0" role="img" aria-label="404">
   S ize    8,480 B     fits inside existing MCU flash
   W eight  zero        software on the chip already there
   P ower   bare-metal  integer-only, zero heap after init
@@ -169,7 +169,7 @@
 </pre>
 <h2 id="evidence">07 &middot; The evidence: tested, measured, published</h2>
 <figure>
-<pre>
+<pre tabindex="0" role="img" aria-label="Diagram: Enroll, lock, detect">
  peak amp
 
       |
@@ -221,12 +221,12 @@
 <p>Flynn is licensed once per unit shipped, with no subscription &mdash; scaling with every piece of equipment that ships with it. The same binary serves thousands of equipment manufacturers on Earth and a growing number in orbit.</p>
 <p>Eight active prospects &middot; six industries: Flow control &middot; HVAC &middot; Autonomous aviation &middot; Semiconductor &middot; Industrial IoT &middot; Space</p>
 <p><strong>Equipment talks. Flynn listens.</strong></p>
-<p><a href="index.html">See what Flynn hears</a> &middot; FlynnComm, LLC &middot; Patent-pending</p>
+<p><a href="index.html">See what Flynn hears</a> &middot; FLYNNCOMM, LLC &middot; Patent-pending</p>
 </main>
 <hr/>
 <footer>
 <p>Text-only edition, built for terminal browsers, screen readers, and offline reading. No scripts, no images, no stylesheet dependency.<br/>
 Graphical version of this page (needs JavaScript): <a href="https://inlikeflynn.io/why-flynn.html">inlikeflynn.io/why-flynn.html</a></p>
-<p>Flynn was developed by EntroMorphic and is wholly owned by FlynnComm, LLC.<br/>FlynnComm, LLC &middot; <a href="mailto:tripp@inlikeflynn.io">tripp@inlikeflynn.io</a></p>
-<nav aria-label="Flynn text edition"><p><a href="index.html">Home</a> &middot; <strong>Why Flynn</strong> &middot; <a href="validation.html">Validation</a> &middot; <a href="whitepaper.html">Whitepaper</a> &middot; <a href="tiers.html">Tiers</a> &middot; <a href="industries.html">Industries</a> &middot; <a href="roadmap.html">Roadmap</a> &middot; <a href="team.html">Team</a> &middot; <a href="two-birds-one-stone.html">Two Birds. One Stone.</a></p></nav></footer>
+<p>Flynn was developed by EntroMorphic and is wholly owned by FLYNNCOMM, LLC.<br/>FLYNNCOMM, LLC &middot; <a href="mailto:tripp@inlikeflynn.io">tripp@inlikeflynn.io</a></p>
+<nav aria-label="Flynn text edition, repeated"><p><a href="index.html">Home</a> &middot; <strong>Why Flynn</strong> &middot; <a href="validation.html">Validation</a> &middot; <a href="whitepaper.html">Whitepaper</a> &middot; <a href="tiers.html">Tiers</a> &middot; <a href="industries.html">Industries</a> &middot; <a href="roadmap.html">Roadmap</a> &middot; <a href="team.html">Team</a> &middot; <a href="two-birds-one-stone.html">Two Birds. One Stone.</a></p></nav></footer>
 </body></html>

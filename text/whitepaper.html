@@ -5,18 +5,18 @@
 <meta name="description" content="Equipment talks. Flynn listens. A whitepaper on deterministic, embedded anomaly detection in telemetry, at the edge of the world."/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link rel="canonical" href="https://inlikeflynn.io/pages/whitepaper.html"/>
-<link rel="stylesheet" href="text.css?v=20261123-0301"/>
+<link rel="stylesheet" href="text.css?v=20261218-0107"/>
 </head><body>
 <p class="skip"><a href="#main">Skip to content</a></p>
 <header>
-<p><strong>FLYNN</strong> &mdash; FlynnComm, LLC &mdash; embedded anomaly detection &mdash; <em>text edition</em></p>
+<p><strong>FLYNN</strong> &mdash; FLYNNCOMM, LLC &mdash; embedded anomaly detection &mdash; <em>text edition</em></p>
 <nav aria-label="Flynn text edition"><p><a href="index.html">Home</a> &middot; <a href="why-flynn.html">Why Flynn</a> &middot; <a href="validation.html">Validation</a> &middot; <strong>Whitepaper</strong> &middot; <a href="tiers.html">Tiers</a> &middot; <a href="industries.html">Industries</a> &middot; <a href="roadmap.html">Roadmap</a> &middot; <a href="team.html">Team</a> &middot; <a href="two-birds-one-stone.html">Two Birds. One Stone.</a></p></nav></header>
 <hr/>
 <main id="main">
 <h1>Equipment talks. Flynn listens.</h1>
 <p>Whitepaper &middot; Revised November 2026 &middot; 11 sections</p>
 <p>A whitepaper on deterministic, embedded anomaly detection &mdash; in telemetry, at the edge of the world.</p>
-<h4>Contents</h4>
+<h2 class="label">Contents</h2>
 <ul><li><a href="#summary">Executive summary</a></li><li><a href="#era">The telemetry era</a></li><li><a href="#gaps">The four gaps</a></li><li><a href="#different">Why Flynn is different</a></li><li><a href="#works">How Flynn works</a></li><li><a href="#trust">Architecture of trust</a></li><li><a href="#validated">Validated across domains</a></li><li><a href="#runs">Where Flynn runs</a></li><li><a href="#roadmap">The Flynn roadmap</a></li><li><a href="#tiers">Tiers and engagement</a></li><li><a href="#about">About Flynn</a></li></ul>
 <h2 id="summary">Executive summary</h2>
 <p>Industrial equipment fails for reasons that show up in the signal long before they show up in the world. A bearing wears. A pump cavitates. A motor drifts out of phase. The data is there. The listener is not.</p>
@@ -34,7 +34,7 @@
 <li><strong>Cost-per-decision matters at fleet scale.</strong> Sending every sensor reading to a cloud collapses economically at ten thousand assets.</li>
 </ul>
 <figure>
-<pre>
+<pre tabindex="0" role="img" aria-label="Diagram: Centralized detection versus detection at the source">
   THE CLOUD MODEL
       [ sensor ] --&gt; [ gateway ] --&gt; ~~ network ~~ --&gt; [ model ]
                                                            |
@@ -75,15 +75,15 @@
 <h3>Self-calibrating</h3>
 <p>Flynn learns the statistical signature of normal operation from the signal&rsquo;s first sampling period &mdash; the only input it requires. The integrator&rsquo;s workflow: install, power on, walk away.</p>
 <h3>Deterministic</h3>
-<p>Flynn produces bit-identical output for bit-identical input, across runs and across silicon. This determinism is the structural property that allows Flynn to participate in safety-certified voting architectures, to be replayed forensically after an incident, and to be verified against published test vectors.</p>
+<p>Flynn produces bit-identical output for bit-identical input, across runs and across silicon. This determinism is the structural property that allows Flynn to participate in safety-certified voting architectures, to be replayed forensically after an incident, and to be verified against test vectors, which are available to evaluators under NDA.</p>
 <h3>Auditable</h3>
-<p>Flynn is auditable by construction. Because it is deterministic, its behavior is fully reproducible and independently verifiable against published test vectors, and it is built to produce the artifacts a safety review requires. Flynn is built for certification under DO-178C and IEC 61508. It is not yet certified. For certifying authorities, the full source is available under NDA or in escrow.</p>
+<p>Flynn is auditable by construction. Because it is deterministic, its behavior is fully reproducible and independently verifiable against test vectors available to evaluators, and it is built to produce the artifacts a safety review requires. Flynn is built for certification under DO-178C and IEC 61508. It is not yet certified. For certifying authorities, the full source is available under NDA or in escrow.</p>
 <h3>Bare-metal</h3>
 <p>Flynn runs on bare metal. Its only dependency is a basic math library &mdash; no operating system, no network stack, no filesystem, no scheduler.</p>
 <h2 id="works">How Flynn works</h2>
 <p>Flynn&rsquo;s operating model is two phases. Learning. Detection. The transition between them is automatic and one-way.</p>
 <figure>
-<pre>
+<pre tabindex="0" role="img" aria-label="Diagram: Learning, then detection">
  peak amp
 
       |
@@ -137,7 +137,7 @@
 <h3>From sub-sea to deep space</h3>
 <p>The same detector compiles to commodity industrial silicon, radiation-tolerant microcontrollers, and power-constrained sensor nodes.</p>
 <figure>
-<pre>
+<pre tabindex="0" role="img" aria-label="Diagram: One binary, five worlds">
       [ ORBIT ]  [ DRONE ]  [ VALVE ]  [ SUBSEA ]  [ IMPLANT ]
           |          |          |           |           |
           +----------+----------+-----------+-----------+
@@ -151,7 +151,7 @@
 </figure>
 <h2 id="roadmap">The Flynn roadmap</h2>
 <figure>
-<pre>
+<pre tabindex="0" role="img" aria-label="Diagram: From the atomic detector to facility-wide distributed cognition">
   STAGE 01  ::  THE NEURON                 available now
       [ signal ] -->  (  Flynn  )  --> [ score ]
       one detector, one signal, one decision
@@ -186,7 +186,7 @@
 </ul>
 <p><a href="tiers.html">Full tier comparison</a></p>
 <h2 id="about">About Flynn</h2>
-<p>Flynn was developed by <strong>EntroMorphic</strong> and is wholly owned by <strong>FlynnComm, LLC</strong>, the company created to bring Flynn to market. FlynnComm is founded on one conviction: the most consequential equipment in the world should stay safe without the cloud. Its engineering leadership brings deep experience in high-performance computing, embedded firmware, and applied machine-intelligence architecture.</p>
+<p>Flynn was developed by <strong>EntroMorphic</strong> and is wholly owned by <strong>FLYNNCOMM, LLC</strong>, the company created to bring Flynn to market. FLYNNCOMM is founded on one conviction: the most consequential equipment in the world should stay safe without the cloud. Its engineering leadership brings deep experience in high-performance computing, embedded firmware, and applied machine-intelligence architecture.</p>
 <p>Flynn proves a principle: small, deterministic, auditable, structurally-separated detectors serve industrial equipment better than the centralized analytics that have dominated the past decade.</p>
 <h3>Next steps</h3>
 <p>For pilot programs, OEM licensing, or enterprise deployment conversations: <a href="mailto:tripp@inlikeflynn.io">tripp@inlikeflynn.io</a></p>
@@ -195,6 +195,6 @@
 <footer>
 <p>Text-only edition, built for terminal browsers, screen readers, and offline reading. No scripts, no images, no stylesheet dependency.<br/>
 Graphical version of this page (needs JavaScript): <a href="https://inlikeflynn.io/pages/whitepaper.html">inlikeflynn.io/pages/whitepaper.html</a></p>
-<p>Flynn was developed by EntroMorphic and is wholly owned by FlynnComm, LLC.<br/>FlynnComm, LLC &middot; <a href="mailto:tripp@inlikeflynn.io">tripp@inlikeflynn.io</a></p>
-<nav aria-label="Flynn text edition"><p><a href="index.html">Home</a> &middot; <a href="why-flynn.html">Why Flynn</a> &middot; <a href="validation.html">Validation</a> &middot; <strong>Whitepaper</strong> &middot; <a href="tiers.html">Tiers</a> &middot; <a href="industries.html">Industries</a> &middot; <a href="roadmap.html">Roadmap</a> &middot; <a href="team.html">Team</a> &middot; <a href="two-birds-one-stone.html">Two Birds. One Stone.</a></p></nav></footer>
+<p>Flynn was developed by EntroMorphic and is wholly owned by FLYNNCOMM, LLC.<br/>FLYNNCOMM, LLC &middot; <a href="mailto:tripp@inlikeflynn.io">tripp@inlikeflynn.io</a></p>
+<nav aria-label="Flynn text edition, repeated"><p><a href="index.html">Home</a> &middot; <a href="why-flynn.html">Why Flynn</a> &middot; <a href="validation.html">Validation</a> &middot; <strong>Whitepaper</strong> &middot; <a href="tiers.html">Tiers</a> &middot; <a href="industries.html">Industries</a> &middot; <a href="roadmap.html">Roadmap</a> &middot; <a href="team.html">Team</a> &middot; <a href="two-birds-one-stone.html">Two Birds. One Stone.</a></p></nav></footer>
 </body></html>

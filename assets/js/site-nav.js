@@ -15,7 +15,7 @@
   if (!mount || mount.dataset.ready) return;
   mount.dataset.ready = '1';
 
-  var V = '20261123-0301';
+  var V = '20261218-0107';
   var root = /\/pages\//.test(location.pathname) ? '../' : '';
   var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (here === '') here = 'index.html';
@@ -86,7 +86,7 @@
     '.snav-right{display:flex;align-items:center;gap:16px}' +
     '.snav-links{position:relative;display:flex;align-items:center;gap:2px}' +
     '.snav-link{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:6.75px;' +
-      'color:oklch(0.88 0.16 200);text-decoration:none;font-family:"Share Tech Mono","Geist Mono",ui-monospace,monospace;' +
+      'color:oklch(0.88 0.16 200);text-decoration:none;font-family:"Share Tech Mono",ui-monospace,monospace;' +
       'font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:none;border:0;cursor:pointer;' +
       'white-space:nowrap;transition:color .2s ease}' +
     /* hover/active — simply turn the INSTALL orange */
@@ -108,7 +108,7 @@
     '.snav-panel::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}' +
     '.snav-panel-bar{width:5px;flex:none;background:linear-gradient(180deg,#ff8a3a,#47d8ff);box-shadow:0 0 12px rgba(255,138,58,.6)}' +
     '.snav-panel-body{padding:13px 13px 11px;flex:1;min-width:0}' +
-    '.snav-panel-eye{display:flex;align-items:center;gap:8px;font-family:"Geist Mono",ui-monospace,monospace;font-size:9px;' +
+    '.snav-panel-eye{display:flex;align-items:center;gap:8px;font-family:"Share Tech Mono Text","Share Tech Mono",ui-monospace,monospace;font-size:9px;' +
       'letter-spacing:.26em;text-transform:uppercase;color:#ffb585;text-shadow:0 0 8px rgba(255,138,58,.4);margin:2px 4px 9px}' +
     '.snav-panel-eye .dot{width:5px;height:5px;background:#ff8a3a;transform:rotate(45deg);box-shadow:0 0 7px #ff8a3a;flex:none}' +
     '.snav-panel a{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:6px;text-decoration:none;' +
@@ -131,11 +131,11 @@
     '.snav-mobile.open{max-height:82vh;overflow-y:auto;border-top:1px solid rgba(120,180,210,.16)}' +
     '.snav-mobile-in{padding:8px 18px 18px}' +
     '.snav-mobile a{display:block;padding:13px 8px;text-decoration:none;color:oklch(0.88 0.16 200);' +
-      'font-family:"Share Tech Mono","Geist Mono",ui-monospace,monospace;font-size:14px;letter-spacing:.14em;' +
+      'font-family:"Share Tech Mono",ui-monospace,monospace;font-size:14px;letter-spacing:.14em;' +
       'text-transform:uppercase;border-bottom:1px solid rgba(120,180,210,.1);transition:color .2s ease}' +
     '.snav-mobile a:hover,.snav-mobile a.cur{color:#ff8a3a}' +
     '.snav-mobile a.cur{text-shadow:0 0 12px rgba(255,138,58,.4)}' +
-    '.snav-mobile .grp{font-family:"Geist Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.26em;' +
+    '.snav-mobile .grp{font-family:"Share Tech Mono Text","Share Tech Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.26em;' +
       'text-transform:uppercase;color:#ffb585;text-shadow:0 0 8px rgba(255,138,58,.35);padding:18px 8px 4px;' +
       'display:flex;align-items:center;gap:8px}' +
     '.snav-mobile .grp .dot{width:5px;height:5px;background:#ff8a3a;transform:rotate(45deg);box-shadow:0 0 7px #ff8a3a;flex:none}' +
@@ -148,7 +148,7 @@
   mount.innerHTML =
     '<div class="snav-in">' +
       '<a class="snav-brand" href="' + root + 'index.html">' +
-        '<img src="' + root + 'assets/img/flynn-logo.png?v=' + V + '" alt="Flynn" onerror="this.style.display=\'none\'" />' +
+        '<img src="' + root + 'assets/img/flynn-logo-96.png?v=' + V + '" alt="" onerror="this.style.display=\'none\'" />' +
         '<span>Get in like <span class="bf">Flynn</span>.</span>' +
       '</a>' +
       '<div class="snav-right">' +

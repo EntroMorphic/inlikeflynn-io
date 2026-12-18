@@ -1,7 +1,20 @@
 # Contributing to inlikeflynn.io
 
-Thanks for working on Flynn's site. It's a **static, dependency-light** site with
-no build step — what's in the repo is what ships.
+It's a **static, dependency-light** site with no build step: what's in the repo is
+what ships.
+
+## Where the site lives
+
+**This repository is the master copy.** GitHub Pages serves it from the root of `main`.
+
+A mirror of the site also lives in a Claude Design project, for visual review and
+quick edits. The mirror never leads:
+
+1. **Before starting work,** diff the Design copy against the repo. If someone edited in
+   Design since the last push, bring those edits into the repo first.
+2. **Make changes in the repo.** Commit, push, and wait for CI and the Pages deploy.
+3. **After each push,** copy every changed file into Design so it matches the repo
+   byte for byte (cache stamps included). Sync runs one way only, repo → Design.
 
 ## Run it locally
 
@@ -12,56 +25,96 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-A local server (rather than `file://`) avoids fetch/CORS quirks with the game's
-audio buffers.
+A local server (rather than `file://`) is needed for the service worker and the
+game's audio buffers.
 
 ## Project layout
 
 ```
-/                       canonical site root (served by GitHub Pages)
-  index.html
-  404.html              branded not-found page
-  robots.txt sitemap.xml site.webmanifest
-  pages/                whitepaper, validation, industries, roadmap, tiers (+ print)
+/                       site root (served by GitHub Pages)
+  index.html  why-flynn.html  404.html  sw.js
+  robots.txt  sitemap.xml  site.webmanifest  CNAME
+  pages/                whitepaper, two-birds-one-stone, validation, industries,
+                        roadmap, tiers, team
+  text/                 text-only edition (one page per rich page; keep in step)
   assets/
-    css/                styles.css, tron.css
-    js/                 grid-void.js (+ game), tron-fx.js, hero-waveform.js, *.jsx (Tweaks)
-    img/                logo, favicons, OG image
-    audio/{music,sfx}/  game soundtrack + sound effects
-  docs/                 audit notes & architecture (see also /REMEDIATION.md at root)
-  uploads/              raw source drops (PDFs, original audio) — local only, git-ignored
+    css/                styles.css, fonts.css, tron.css, site-footer.css, …
+    fonts/              self-hosted woff2 + OFL licenses
+    js/                 grid-void.js (grid + game loader), grid-game.js (game),
+                        three.min.js (three r149 subset), nav/footer injectors, …
+    anim/               embedded SVG animations
+    img/  audio/{music,sfx}/
+  scripts/              bump-cache.mjs, three-subset.mjs
+  docs/                 TECH-DEBT.md
 ```
 
-## Branching & commits
+`legacy_files/` and `uploads/` are local-only and git-ignored.
 
-- Branch from `main` using `feat/…`, `fix/…`, `chore/…`, or `docs/…`.
-- Use [Conventional Commits](https://www.conventionalcommits.org):
-  `feat: add validation soak chart`, `fix: game-over buttons dead on touch`.
-- Open a PR; CI (link + cache-tag checks) must pass before merge. `main` is protected.
+## Commits and pushes
 
-## Before every deploy: bump the cache version
+Changes go **straight to `main`**. There is no protected branch, no PR gate and no
+release tagging; the team is small and works together on each change. CI runs on
+every push and must be green before the change is considered done:
+
+- lychee link and local-asset check (root pages, `pages/`, `text/`, `assets/anim/`)
+- cache stamps agree across HTML, `sw.js`, `site-nav.js` and `site-footer.js`
+- every three.js SRI hash matches `assets/js/three.min.js`
+- no `href="#"` placeholder links
+
+Use [Conventional Commits](https://www.conventionalcommits.org) for messages
+(`fix: …`, `feat: …`, `chore: …`, `docs: …`).
+
+## Before every push: bump the cache version
 
 Mobile browsers cache `grid-void.js` / `tron.css` etc. hard. Every local asset
-reference carries a `?v=YYYYMMDD-HHMM` tag. Bump it in one pass so returning
-visitors get fresh code:
+reference carries a `?v=YYYYMMDD-HHMM` tag. Run:
 
-> Run **`node scripts/bump-cache.mjs`** — it re-stamps every `?v=` in `index.html`,
-> `pages/*.html`, the infographics, and `404.html`, plus the `var V` constants in
-> `site-nav.js` / `site-footer.js` and the `VERSION` in `sw.js`, to one fresh
-> UTC timestamp. Pass an explicit version as an arg to pin it: `node scripts/bump-cache.mjs 20260609-1200`.
+```bash
+node scripts/bump-cache.mjs            # current UTC time
+node scripts/bump-cache.mjs 20260609-1200   # or an explicit stamp
+```
 
-CI fails if the `?v=` tags are not uniform across all HTML.
+It re-stamps every HTML page, the `var V` constants in `site-nav.js` /
+`site-footer.js`, and `VERSION` in `sw.js` (which retires the previous service-worker
+cache). It also sets `<lastmod>` in `sitemap.xml` to today for each page whose content,
+ignoring stamps, differs from the last commit. Edits that only touch shared CSS/JS
+don't move a page's `lastmod`; adjust it by hand if that change matters to search.
 
-## Releasing
+## Copy changes
 
-1. Update `CHANGELOG.md` (Keep a Changelog format).
-2. Bump the cache version.
-3. Tag the release: `git tag vX.Y.Z && git push --tags` (SemVer).
-4. Merge to `main` — GitHub Pages deploys from root.
+Every rich page has a text-only twin in `text/`. When you change copy on a rich page,
+make the same change in its twin in the same commit.
+
+## Fonts
+
+Fonts are self-hosted from Fontsource under the SIL OFL 1.1 (licenses in
+`assets/fonts/`). Share and Share Tech are declared with `size-adjust: 106%` so they
+sit at the same optical size as the faces they replaced. `Share Tech Mono` is
+declared twice: unscaled for the nav, footer links and game HUD, and as
+`"Share Tech Mono Text"` (scaled) for body-size labels. Orbitron is reserved for the
+large hero display lines. Don't add a font CDN back; the site makes no third-party
+requests.
+
+## three.js
+
+`assets/js/three.min.js` is a subset of three r149 holding only the classes the site
+uses. If you use a new three.js class, add it to `scripts/three-subset.mjs`, rebuild
+with the command in that file's header, then regenerate the SRI hash:
+
+```bash
+openssl dgst -sha384 -binary assets/js/three.min.js | openssl base64 -A
+```
+
+and replace it in every `<script … three.min.js … integrity="sha384-…">` tag (CI
+checks this).
 
 ## Editing the game
 
-`assets/js/grid-void.js` holds the volumetric grid **and** the hidden game. It
-resolves audio/logo paths relative to its own script URL (`MUSIC_BASE`). If you
-move it, update that resolution and the hard-coded `assets/...` paths inside, and
-test the game audio from **both** `/` and `/pages/*`.
+`assets/js/grid-void.js` holds the grid, the unlock triggers and the boot HUD. The
+game itself is `assets/js/grid-game.js`, loaded only on first unlock. The two talk
+through `window.__gridVoidCore` (shared scene, audio and state) and the hook table
+`G`, which the game fills in when it loads. Asset paths resolve relative to
+grid-void.js's own URL (`MUSIC_BASE`), and the game script and logo reuse its `?v=`
+stamp, so test the game
+from **both** `/` and `/pages/*`, and test a second page after the first launch to
+confirm the cached copy is reused.

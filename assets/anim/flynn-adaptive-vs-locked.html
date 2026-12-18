@@ -4,17 +4,15 @@
 <meta charset="utf-8" />
 <title>Flynn — Adaptive vs Locked</title>
 <meta name="robots" content="noindex" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" />
+<style>@font-face{font-family:"Share Tech Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/share-tech-mono-latin-400-normal.woff2") format("woff2")}</style>
 <style>
 html,body{margin:0;height:100%;background:#05080e;overflow:hidden}
 svg{display:block;width:100%;height:100%}
-text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+text{font-family:'Share Tech Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 </style>
 </head>
 <body>
-<svg id="s" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" aria-label="The same developing bearing fault fed to two monitors. The adaptive monitor widens its thresholds and absorbs the fault with no alert. Flynn's locked thresholds stay fixed and the fault breaks them, giving 17 days advance warning.">
+<svg id="s" role="img" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" aria-label="The same developing bearing fault fed to two monitors. The adaptive monitor widens its thresholds and absorbs the fault with no alert. Flynn's locked thresholds stay fixed and the fault breaks them, giving 17 days advance warning.">
 <defs>
 <linearGradient id="waveGradC" gradientUnits="userSpaceOnUse" x1="0" y1="301" x2="0" y2="471">
 <stop offset="0" stop-color="#ff7e29"/><stop offset="0.1706" stop-color="#ff7e29"/>
@@ -57,7 +55,7 @@ function interpolate(stops,vals,ease){return function(t){
 function hash(n){var s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
 function vnoise(x){var i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return (hash(i)*(1-u)+hash(i+1)*u)*2-1}
 function sig(s){return 0.54*Math.sin(s*6.28318)+0.20*Math.sin(s*6.28318*2.37+1.3)+0.11*Math.sin(s*6.28318*3.91+0.7)+0.10*vnoise(s*5.5)+0.05*vnoise(s*17.0)}
-function tw(str,fs,ls){return str.length*(fs*0.6+fs*ls)}
+function tw(str,fs,ls){return str.length*(fs*0.54+fs*ls)}  // Share Tech Mono advance = 0.54em
 
 (function(){
   var p='',x,y;

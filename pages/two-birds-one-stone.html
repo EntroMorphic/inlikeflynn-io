@@ -28,10 +28,10 @@
 <meta name="twitter:title" content="Two Birds. One Stone. — Flynn" />
 <meta name="twitter:description" content="A field note on the LINK spacecraft, the Neil Gehrels Swift Observatory, and what autonomous systems need to know about their own physical state." />
 <meta name="twitter:image" content="https://inlikeflynn.io/assets/img/og-flynn.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Orbitron:wght@400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/css/styles.css?v=20261123-0301" />
+<link rel="preload" href="../assets/fonts/share-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../assets/fonts/orbitron-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../assets/css/fonts.css?v=20261218-0107" />
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261218-0107" />
 <style>
   .wp-layout {
     display: grid;
@@ -291,9 +291,9 @@
     .wp-table td[data-label="Notes"] { color: var(--mid); }
   }
 </style>
-<link rel="stylesheet" href="../assets/css/tron.css?v=20261123-0301" />
-<link rel="stylesheet" href="../assets/css/install-button.css?v=20261123-0301" />
-<link rel="stylesheet" href="../assets/css/site-footer.css?v=20261123-0301" />
+<link rel="stylesheet" href="../assets/css/tron.css?v=20261218-0107" />
+<link rel="stylesheet" href="../assets/css/install-button.css?v=20261218-0107" />
+<link rel="stylesheet" href="../assets/css/site-footer.css?v=20261218-0107" />
 <style>
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -302,11 +302,12 @@
 <noscript id="om-text-redirect"><meta http-equiv="refresh" content="0;url=/text/two-birds-one-stone.html"/></noscript>
 </head>
 <body>
-<p id="om-text-edition" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Text-only edition of this page: <a href="/text/two-birds-one-stone.html">/text/two-birds-one-stone.html</a></p>
-<canvas id="grid-void"></canvas>
+<nav id="om-text-edition" aria-label="Text-only edition" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Text-only edition of this page: <a href="/text/two-birds-one-stone.html">/text/two-birds-one-stone.html</a></nav>
+<canvas id="grid-void" aria-hidden="true"></canvas>
 <div class="void-haze"></div>
 
 <header id="site-nav"></header>
+<main id="main">
 
 <div class="wrap crumb">
   <a href="../index.html">Flynn</a> &nbsp;/&nbsp; <a href="whitepaper.html">Whitepapers</a> &nbsp;/&nbsp; Two Birds. One Stone.
@@ -336,7 +337,10 @@
     <p>On August 19, NASA confirmed that Katalyst Space Technologies' LINK spacecraft will not capture or boost the Neil Gehrels Swift Observatory as planned. Swift will reenter Earth's atmosphere later this year without intervention. In September 2025, NASA awarded a $30 million contract to Katalyst, a Flagstaff startup tasked with fielding the mission on an extraordinarily compressed timeline.</p>
 
     <figure class="wp-fig">
-      <img src="../assets/img/link-spacecraft.jpeg" alt="Katalyst Space Technologies' LINK servicing spacecraft in low Earth orbit" />
+      <picture>
+        <source type="image/webp" srcset="../assets/img/link-spacecraft-720.webp 720w, ../assets/img/link-spacecraft-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 48px), 720px" />
+        <img src="../assets/img/link-spacecraft.jpeg" width="1440" height="809" loading="lazy" decoding="async" alt="Katalyst Space Technologies' LINK servicing spacecraft in low Earth orbit" />
+      </picture>
       <figcaption>Katalyst Space Technologies · LINK servicing spacecraft</figcaption>
     </figure>
 
@@ -358,7 +362,10 @@
     <p>LINK carries three reaction wheels; the minimum for three-axis reaction-wheel control, with no reaction-wheel redundancy. That was a defensible design decision given the constraints: a 425 kg launch mass, a $30 million contract, and a twelve-month sprint from award to launch. Swift carries six wheels and returned to science operations using five after a wheel failure in 2022. Swift also had 17 years of institutional engineering and a cost envelope more than 8x that of LINK. Comparing the two on redundancy alone misses the point.</p>
 
     <figure class="wp-fig">
-      <img src="../assets/img/swift-observatory.jpg" alt="The Neil Gehrels Swift Observatory in orbit above Earth" />
+      <picture>
+        <source type="image/webp" srcset="../assets/img/swift-observatory-720.webp 720w, ../assets/img/swift-observatory-1024.webp 1024w" sizes="(max-width: 760px) calc(100vw - 48px), 720px" />
+        <img src="../assets/img/swift-observatory.jpg" width="1024" height="576" loading="lazy" decoding="async" alt="The Neil Gehrels Swift Observatory in orbit above Earth" />
+      </picture>
       <figcaption>Neil Gehrels Swift Observatory · reentry expected later this year</figcaption>
     </figure>
 
@@ -395,18 +402,20 @@
   </article>
 </div>
 
+</main>
+
 <footer class="footer" id="site-footer"><canvas id="grid-bg"></canvas></footer>
 
-<script src="../assets/js/site-footer.js?v=20261123-0301"></script>
-<script src="../assets/js/site-nav.js?v=20261123-0301"></script>
-<script src="../assets/js/tron-fx.js?v=20261123-0301"></script>
+<script src="../assets/js/site-footer.js?v=20261218-0107"></script>
+<script src="../assets/js/site-nav.js?v=20261218-0107"></script>
+<script src="../assets/js/tron-fx.js?v=20261218-0107"></script>
 
 <!-- Volumetric grid void (three.js) -->
 <script>window.FLYNN_GRID_CONFIG = { variant: 'whitepaper' };</script>
-<script src="../assets/js/three.min.js?v=20261123-0301" integrity="sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R"></script>
-<script src="../assets/js/grid-void.js?v=20261123-0301"></script>
-<script src="../assets/js/install-button.js?v=20261123-0301"></script>
-<script src="../assets/js/sw-register.js?v=20261123-0301"></script>
+<script src="../assets/js/three.min.js?v=20261218-0107" integrity="sha384-/u4u+Ijbhde/71vWPbEe58CfaJxCGyPsWmq0hDD7sRTRps602/ButrceSyR5FmAA"></script>
+<script src="../assets/js/grid-void.js?v=20261218-0107"></script>
+<script src="../assets/js/install-button.js?v=20261218-0107"></script>
+<script src="../assets/js/sw-register.js?v=20261218-0107"></script>
 <script>
   (function () {
     var items = Array.prototype.slice.call(document.querySelectorAll('.toc li'));

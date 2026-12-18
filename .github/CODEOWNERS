@@ -6,4 +6,5 @@
 
 # The game engine + audio are delicate — flag explicitly
 /assets/js/grid-void.js @entromorphic
+/assets/js/grid-game.js @entromorphic
 /assets/audio/          @entromorphic

@@ -24,6 +24,8 @@ jobs:
             --exclude-path './legacy_files'
             './*.html'
             './pages/**/*.html'
+            './text/*.html'
+            './assets/anim/*.html'
           fail: true
 
       - name: Cache-version consistency
@@ -37,6 +39,30 @@ jobs:
           echo "Found cache tags:"; printf '%s\n' "$tags"
           if [ "$count" -ne 1 ]; then
             echo "::error::Asset cache (?v=) tags are not uniform across HTML — run the cache-bump pass."
+            exit 1
+          fi
+          # The service worker and the two injector scripts carry the same stamp
+          # in code; a mismatch means returning visitors get a stale shell.
+          html=${tags#\?v=}
+          sw=$(grep -oE "VERSION = '[0-9]{8}-[0-9]{4}'" sw.js | grep -oE '[0-9]{8}-[0-9]{4}')
+          nav=$(grep -oE "var V = '[0-9]{8}-[0-9]{4}'" assets/js/site-nav.js | grep -oE '[0-9]{8}-[0-9]{4}')
+          foot=$(grep -oE "var V = '[0-9]{8}-[0-9]{4}'" assets/js/site-footer.js | grep -oE '[0-9]{8}-[0-9]{4}')
+          echo "HTML $html · sw.js $sw · site-nav.js $nav · site-footer.js $foot"
+          if [ "$sw" != "$html" ] || [ "$nav" != "$html" ] || [ "$foot" != "$html" ]; then
+            echo "::error::sw.js VERSION / site-nav.js / site-footer.js stamps don't match the HTML ?v= tag — run node scripts/bump-cache.mjs."
+            exit 1
+          fi
+
+      - name: Subresource integrity matches the vendored three.js
+        shell: bash
+        run: |
+          set -euo pipefail
+          want="sha384-$(openssl dgst -sha384 -binary assets/js/three.min.js | openssl base64 -A)"
+          echo "assets/js/three.min.js → $want"
+          bad=$(grep -rhoE 'three\.min\.js[^>]*integrity="[^"]+"' --include='*.html' --exclude-dir=legacy_files . | grep -oE 'sha384-[A-Za-z0-9+/=]+' | sort -u | grep -vxF "$want" || true)
+          if [ -n "$bad" ]; then
+            echo "::error::A three.min.js integrity hash doesn't match the file — the browser will refuse to run it. See scripts/three-subset.mjs."
+            printf '%s\n' "$bad"
             exit 1
           fi
 

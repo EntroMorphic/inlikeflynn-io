@@ -15,7 +15,7 @@
   var mount = document.getElementById('site-footer');
   if (!mount) return;
 
-  var V = '20261123-0301';
+  var V = '20261218-0107';
   var root = /\/pages\//.test(location.pathname) ? '../' : '';
 
   function li(href, label) { return '<li><a href="' + href + '">' + label + '</a></li>'; }
@@ -25,7 +25,7 @@
       '<div class="footer-grid">' +
         '<div>' +
           '<a class="brand" href="' + root + 'index.html">' +
-            '<img class="brand-mark" src="' + root + 'assets/img/flynn-logo.png?v=' + V + '" alt="Flynn" />' +
+            '<img class="brand-mark" src="' + root + 'assets/img/flynn-logo.png?v=' + V + '" alt="" />' +
             '<span>Flynn</span>' +
           '</a>' +
           '<p class="muted" style="font-size: 14px; max-width: 32ch; margin-top: 16px;">Deterministic anomaly detection embedded at the edge of the world and beyond.</p>' +
@@ -34,7 +34,7 @@
             '<span class="install-label">Install</span>' +
           '</button>' +
         '</div>' +
-        '<div><h4>Product</h4><ul>' +
+        '<div><h2>Product</h2><ul>' +
           li(root + 'why-flynn.html', 'Why Flynn') +
           li(root + 'pages/whitepaper.html', 'Whitepaper') +
           li(root + 'pages/validation.html', 'Validation') +
@@ -42,21 +42,21 @@
           li(root + 'pages/roadmap.html', 'Roadmap') +
           li(root + 'pages/tiers.html', 'Tiers') +
         '</ul></div>' +
-        '<div><h4>Engage</h4><ul>' +
+        '<div><h2>Engage</h2><ul>' +
           li(root + 'index.html#contact', 'Pilot program') +
           li(root + 'index.html#contact', 'OEM licensing') +
           li(root + 'index.html#contact', 'Enterprise') +
           li('mailto:tripp@inlikeflynn.io', 'tripp@inlikeflynn.io') +
         '</ul></div>' +
-        '<div><h4>Company</h4><ul>' +
+        '<div><h2>Company</h2><ul>' +
           li(root + 'pages/team.html', 'Team') +
-          li(root + 'pages/whitepaper.html#about', 'About FlynnComm') +
+          li(root + 'pages/whitepaper.html#about', 'About FLYNNCOMM') +
           li('mailto:tripp@inlikeflynn.io', 'Contact') +
           li(root + 'text/index.html', 'Text edition') +
         '</ul></div>' +
       '</div>' +
       '<div class="footer-meta">' +
-        '<span>© 2026 FlynnComm, LLC · Flynn was developed by EntroMorphic and is wholly owned by FlynnComm, LLC. Flynn is a trademark of FlynnComm, LLC.</span>' +
+        '<span>© 2026 FLYNNCOMM, LLC · Flynn was developed by EntroMorphic and is wholly owned by FLYNNCOMM, LLC. Flynn is a trademark of FLYNNCOMM, LLC.</span>' +
         '<span>rev. Nov 2026 · audit-ready</span>' +
       '</div>' +
     '</div>';

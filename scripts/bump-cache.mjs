@@ -14,11 +14,15 @@
      • every  ?v=<old>  in *.html (root + pages/) and in the JS modules that
        stamp injected asset URLs (site-nav.js, site-footer.js)
      • the  VERSION  constant in sw.js
+     • each page's <lastmod> in sitemap.xml — set to the stamp's date when the
+       page's content (ignoring ?v= stamps) differs from the last commit, and
+       left alone otherwise, so a cache bump by itself never fakes freshness
 
-   Idempotent and safe to run repeatedly. Prints a summary of what changed.
+   Run it right before committing. Idempotent and safe to run repeatedly. Prints a summary of what changed.
    ========================================================================== */
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 // The site is served from the repo root; legacy_files/ is excluded below.
@@ -79,6 +83,32 @@ for (const rel of ['assets/js/site-nav.js', 'assets/js/site-footer.js']) {
     const src = readFileSync(f, 'utf8');
     const next = src.replace(SWRE, `$1${NEW}$2`);
     if (next !== src) { writeFileSync(f, next); changed++; log.push('sw.js: VERSION'); }
+  } catch {}
+}
+
+// 4) sitemap.xml <lastmod>: content-aware, from git
+{
+  const f = join(ROOT, 'sitemap.xml');
+  const day = `${NEW.slice(0, 4)}-${NEW.slice(4, 6)}-${NEW.slice(6, 8)}`;
+  const strip = (s) => s.replace(VRE, '?v=');
+  const committed = (rel) => {
+    try { return execFileSync('git', ['show', `HEAD:${rel}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); }
+    catch { return null; }   // new file, or not a git checkout
+  };
+  try {
+    const src = readFileSync(f, 'utf8');
+    const touched = [];
+    const next = src.replace(/(<loc>https:\/\/inlikeflynn\.io\/([^<]*)<\/loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(<\/lastmod>)/g,
+      (m, head, path, date, tail) => {
+        const rel = path === '' ? 'index.html' : path;
+        let now;
+        try { now = readFileSync(join(ROOT, rel), 'utf8'); } catch { return m; }
+        const before = committed(rel);
+        if (before !== null && strip(before) === strip(now)) return m;
+        if (date !== day) touched.push(rel);
+        return head + day + tail;
+      });
+    if (next !== src) { writeFileSync(f, next); changed++; log.push(`sitemap.xml: lastmod → ${day} for ${touched.join(', ')}`); }
   } catch {}
 }
 

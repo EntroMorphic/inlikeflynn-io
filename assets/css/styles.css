@@ -1,9 +1,8 @@
 /* Flynn — shared design tokens & base styles
    ---------------------------------------------
    warm bone surface, deep ink type, signal-amber accent reserved for
-   anomaly / detection moments. Geist + Geist Mono via Google Fonts.
+   anomaly / detection moments. Share / Share Tech / Share Tech Mono, self-hosted (assets/css/fonts.css).
 */
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 
 :root {
   /* light theme (fallback) */
@@ -23,8 +22,9 @@
   --accent-2-deep: oklch(0.78 0.13 200);
   --good: oklch(0.88 0.13 195);
 
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: "Share", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;   /* body */
+  --font-title: "Share Tech", "Share", ui-sans-serif, system-ui, sans-serif;                   /* titles, subtitles */
+  --font-mono: "Share Tech Mono Text", "Share Tech Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;           /* nav, footer, labels, data, footnotes */
 
   --max: 1240px;
   --gutter: clamp(20px, 4vw, 56px);
@@ -53,6 +53,9 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* titles + subtitles use Share Tech (one weight; no synthesized bold). Display headlines
+   (.h-display, .h1 and other Orbitron classes) override this with --font-display. */
+h1, h2, h3, h5, h6 { font-family: var(--font-title); font-synthesis-weight: none; }
 
 html {
   background: var(--bone);

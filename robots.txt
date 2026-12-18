@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 
-# Print-only variant — canonical lives at /pages/industries.html
-Disallow: /pages/industries-print.html
 
 # Repo-only material, not part of the site
 Disallow: /legacy_files/

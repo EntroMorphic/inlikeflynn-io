@@ -167,7 +167,7 @@
 
         // threshold labels
         ctx.fillStyle = inkRGBA(0.55);
-        ctx.font = '500 10px "Geist Mono", ui-monospace, monospace';
+        ctx.font = '10px "Share Tech Mono Text", "Share Tech Mono", ui-monospace, monospace';
         ctx.fillText('+THRESHOLD', warmupX + 8, yUp - 6);
         ctx.fillText('−THRESHOLD', warmupX + 8, yDn + 14);
       }
@@ -186,7 +186,7 @@
       ctx.rotate(-Math.PI / 2);
       ctx.textAlign = 'center';
       ctx.fillStyle = inkRGBA(0.5);
-      ctx.font = '500 10px "Geist Mono", ui-monospace, monospace';
+      ctx.font = '10px "Share Tech Mono Text", "Share Tech Mono", ui-monospace, monospace';
       ctx.fillText('CALIBRATION · 1,700 SAMPLES', 0, 0);
       ctx.restore();
       ctx.fillStyle = inkRGBA(0.45);
@@ -246,10 +246,10 @@
         const lblX = nearRight ? xa - 10 : xa + 10;
         ctx.textAlign = nearRight ? 'right' : 'left';
         ctx.fillStyle = getCSSVar('--ink') || '#14110d';
-        ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
+        ctx.font = '11px "Share Tech Mono Text", "Share Tech Mono", ui-monospace, monospace';
         ctx.fillText('ANOMALY DETECTED', lblX, lblY);
         ctx.fillStyle = inkRGBA(0.55);
-        ctx.font = '500 10px "Geist Mono", ui-monospace, monospace';
+        ctx.font = '10px "Share Tech Mono Text", "Share Tech Mono", ui-monospace, monospace';
         ctx.fillText('SCORE > THRESHOLD', lblX, lblY + 14);
         ctx.textAlign = 'left';
       }

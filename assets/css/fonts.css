@@ -1,0 +1,60 @@
+/* ============================================================================
+   fonts.css — self-hosted type for inlikeflynn.io (no third-party font requests)
+
+   Share            body copy                      (400, 700, + italics)
+   Share Tech       titles and subtitles (h2–h3)   (400)
+   Share Tech Mono  nav, footer, labels, data, footnotes (400)
+   Share, Share Tech and "Share Tech Mono Text" carry size-adjust: 106% so their x-height
+   matches the previous Geist faces: same visual size, same layout rhythm.
+   Orbitron         display headlines: hero + section titles (variable 400–900)
+
+   Files come from Fontsource 5.3.1 (Google Fonts builds), SIL Open Font License 1.1 —
+   see assets/fonts/OFL-*.txt. Browsers only download a face when the page uses it,
+   and the unicode-range split means the latin-ext files load only for accented text.
+   ========================================================================== */
+
+/* ---- Share ---- */
+@font-face { font-family: "Share"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Share"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Share"; font-style: normal; font-weight: 700; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Share"; font-style: normal; font-weight: 700; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Share"; font-style: italic; font-weight: 400; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Share"; font-style: italic; font-weight: 400; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Share"; font-style: italic; font-weight: 700; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-latin-700-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Share"; font-style: italic; font-weight: 700; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-latin-ext-700-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ---- Share Tech (titles / subtitles) ---- */
+@font-face { font-family: "Share Tech"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-tech-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---- Share Tech Mono (nav, footer, labels, data, footnotes) ---- */
+@font-face { font-family: "Share Tech Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/share-tech-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* the same face scaled to Geist Mono's x-height, for the labels/data that used Geist Mono;
+   "Share Tech Mono" (unscaled) keeps the nav, footer links and game HUD exactly as they were */
+@font-face { font-family: "Share Tech Mono Text"; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 106%;
+  src: url("../fonts/share-tech-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---- Orbitron (display headlines — unchanged look) ---- */
+@font-face { font-family: "Orbitron"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("../fonts/orbitron-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }

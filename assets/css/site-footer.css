@@ -28,17 +28,17 @@
   mix-blend-mode: screen; filter: drop-shadow(0 0 12px rgba(71, 216, 255, 0.55)); }
 #site-footer .muted { color: rgb(109, 128, 148); }
 
-#site-footer h4 { font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px;
+#site-footer h2 { font-family: "Share Tech Mono Text", "Share Tech Mono", ui-monospace, monospace; font-size: 11px;
   letter-spacing: 0.14em; text-transform: uppercase; color: rgb(109, 128, 148); margin: 0 0 16px; font-weight: 500; }
 #site-footer ul { list-style: none; padding: 0; margin: 0; }
 #site-footer li { margin-bottom: 8px; }
 #site-footer a { font-size: 14px; color: oklch(0.88 0.16 200); text-decoration: none; transition: color .2s; }
-#site-footer li a { font-family: "Share Tech Mono", "Geist Mono", ui-monospace, monospace; letter-spacing: 0.02em; }
+#site-footer li a { font-family: "Share Tech Mono", ui-monospace, monospace; letter-spacing: 0.02em; }
 #site-footer a:hover { color: #ff8a3a; }
 
 #site-footer .footer-meta { display: flex; justify-content: space-between; align-items: center;
   margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(120, 180, 210, 0.16);
-  font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em;
+  font-family: "Share Tech Mono Text", "Share Tech Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em;
   color: rgb(109, 128, 148); text-transform: uppercase; }
 #site-footer .footer-install { margin-top: 18px; }
 
