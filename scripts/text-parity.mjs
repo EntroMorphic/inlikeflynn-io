@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================================
-   scripts/text-parity.mjs — keeps the text edition (text/*.html) in step with
+   scripts/text-parity.mjs — keeps the text edition (site/text/*.html) in step with
    the rich pages. No dependencies; runs in CI.
 
        node scripts/text-parity.mjs            # report; exits 1 on unexplained drift
@@ -19,6 +19,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = join(ROOT, 'site');
 const IGNORE = join(ROOT, 'scripts', 'text-parity.ignore');
 const PAIRS = [
   ['index.html', 'text/index.html'],
@@ -103,8 +104,8 @@ const ignore = existsSync(IGNORE)
 
 const found = [];
 for (const [rich, text] of PAIRS) {
-  const R = chunks(readFileSync(join(ROOT, rich), 'utf8'));
-  const T = chunks(readFileSync(join(ROOT, text), 'utf8'));
+  const R = chunks(readFileSync(join(SITE, rich), 'utf8'));
+  const T = chunks(readFileSync(join(SITE, text), 'utf8'));
   const joined = (cs) => ' ' + cs.map((c) => norm(c.text)).join(' ¦ ') + ' ';
   const tAll = joined(T), rAll = joined(R);
   for (const n of missing(R, tAll, { reverse: false })) found.push(`${rich} > ${n}`);

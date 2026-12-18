@@ -1,0 +1,17 @@
+{
+  "name": "inlikeflynn-io",
+  "private": true,
+  "description": "Marketing site for Flynn by FLYNNCOMM, LLC (inlikeflynn.io). Static; no build step.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "bump": "node scripts/bump-cache.mjs",
+    "parity": "node scripts/text-parity.mjs",
+    "parity:baseline": "node scripts/text-parity.mjs --baseline"
+  }
+}

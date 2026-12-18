@@ -1,5 +1,5 @@
 /* ============================================================================
-   scripts/three-subset.mjs — source for assets/js/three.min.js
+   scripts/three-subset.mjs — source for site/assets/js/three.min.js
 
    The site vendors a SUBSET of three.js r149: only the classes its scripts use
    (grid-void.js, grid-game.js, install-button.js). Same release, same code paths,
@@ -13,14 +13,14 @@
        npx esbuild /path/to/repo/scripts/three-subset.mjs --bundle --minify \
          --format=iife --target=es2018 --legal-comments=none \
          --banner:js="/* three.js r149 — subset build for inlikeflynn.io (only the classes the site uses; see scripts/three-subset.mjs). three.js: Copyright 2010-2022 Three.js Authors, MIT License. *\/" \
-         --outfile=/path/to/repo/assets/js/three.min.js
+         --outfile=/path/to/repo/site/assets/js/three.min.js
 
    Then regenerate the Subresource Integrity hash and replace it on every page:
 
-       openssl dgst -sha384 -binary assets/js/three.min.js | openssl base64 -A
+       openssl dgst -sha384 -binary site/assets/js/three.min.js | openssl base64 -A
 
    To check which classes are in use:
-       grep -ohE "THREE\.[A-Za-z0-9_]+" assets/js/grid-void.js assets/js/grid-game.js assets/js/install-button.js | sort -u
+       grep -ohE "THREE\.[A-Za-z0-9_]+" site/assets/js/grid-void.js site/assets/js/grid-game.js site/assets/js/install-button.js | sort -u
    ========================================================================== */
 import {
   REVISION, AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, Color, ConeGeometry, EdgesGeometry,

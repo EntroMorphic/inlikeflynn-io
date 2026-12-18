@@ -54,6 +54,7 @@ audit environment.
 | 25 | Layout shift on every page (CLS 0.093): the nav was injected at the end of the page, and the bold, heading and mono fonts arrived after first paint | The nav script now loads right after its placeholder, and the four above-the-fold font files are preloaded. CLS is 0 on every page. |
 | 26 | End-of-page scripts blocked parsing; two decorative "install" gems each built a WebGL bloom pipeline during page load and kept drawing when off screen | Page scripts are `defer`red (same order, after parsing). The gems start when the browser is idle and the gem is near the screen, fade in, and pause when scrolled away. |
 | 27 | `/favicon.ico` returned 404 (text edition pages name no icon, and bots ask for it anyway) | Added a root `favicon.ico` and icon links on the text pages. |
+| 28 | GitHub Pages published the whole repo: README, docs, scripts and audit notes were all reachable at inlikeflynn.io, and Pages deployed even when CI failed | The site moved to `site/`. A single Site workflow runs the checks and deploys `site/` only when they pass. Tooling, docs and `archive/` stay in the repo and are never published. One command (`npm run check`) runs every repo-side check locally. |
 
 ## Deliberately not done
 

@@ -1,10 +1,10 @@
-# These owners are requested for review on any change to matching paths.
-# See https://docs.github.com/articles/about-code-owners
+# Reviewers requested automatically on pull requests that touch these paths.
+# https://docs.github.com/articles/about-code-owners
 
-# Default owner for everything
-*                       @entromorphic
+*                                @anjaustin
 
-# The game engine + audio are delicate — flag explicitly
-/assets/js/grid-void.js @entromorphic
-/assets/js/grid-game.js @entromorphic
-/assets/audio/          @entromorphic
+# The game engine, its audio and the vendored three.js are delicate: flag explicitly
+/site/assets/js/grid-void.js     @anjaustin
+/site/assets/js/grid-game.js     @anjaustin
+/site/assets/js/three.min.js     @anjaustin
+/site/assets/audio/              @anjaustin

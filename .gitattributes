@@ -1,0 +1,16 @@
+# Normalize text to LF; never touch binaries.
+* text=auto eol=lf
+
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.ico   binary
+*.mp3   binary
+*.woff2 binary
+*.pdf   binary
+
+# Third-party code and fonts: keep them out of GitHub's language stats and diffs.
+site/assets/js/three.min.js  linguist-vendored -diff
+site/assets/fonts/**         linguist-vendored
+archive/**                   linguist-documentation

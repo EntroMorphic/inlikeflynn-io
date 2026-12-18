@@ -2,7 +2,7 @@
 /* ============================================================================
    scripts/bump-cache.mjs — single source of truth for cache-busting.
 
-   The site ships no build pipeline; static assets are referenced with a
+   The site (site/) ships with no build step; static assets are referenced with a
    `?v=YYYYMMDD-HHMM` query string and the service worker keys its cache off a
    matching VERSION constant. After changing any CSS/JS asset, run this to stamp
    every reference to one fresh version so returning visitors never run stale code:
@@ -11,10 +11,10 @@
        node scripts/bump-cache.mjs 20260609-1200   # or an explicit version
 
    It rewrites:
-     • every  ?v=<old>  in *.html (root + pages/) and in the JS modules that
-       stamp injected asset URLs (site-nav.js, site-footer.js)
-     • the  VERSION  constant in sw.js
-     • each page's <lastmod> in sitemap.xml — set to the stamp's date when the
+     • every  ?v=<old>  in every site/ HTML page and in the JS modules that stamp
+       injected asset URLs (site/assets/js/site-nav.js, site-footer.js)
+     • the  VERSION  constant in site/sw.js
+     • each page's <lastmod> in site/sitemap.xml — set to the stamp's date when the
        page's content (ignoring ?v= stamps) differs from the last commit, and
        left alone otherwise, so a cache bump by itself never fakes freshness
 
@@ -25,8 +25,9 @@ import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-// The site is served from the repo root; legacy_files/ is excluded below.
+// The repo root, and site/: everything that gets deployed.
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = join(ROOT, 'site');
 
 function stamp() {
   const d = new Date();
@@ -45,7 +46,7 @@ function htmlFiles(dir) {
     const p = join(dir, name);
     const st = statSync(p);
     if (st.isDirectory()) {
-      if (['assets', 'node_modules', '.git', 'scripts', 'docs', 'uploads', 'screenshots', 'backups', 'explorations', 'ziptest', 'dist', 'legacy_files'].includes(name)) continue;
+      if (['assets', 'node_modules', '.git'].includes(name)) continue;
       out.push(...htmlFiles(p));
     } else if (name.endsWith('.html')) {
       out.push(p);
@@ -58,7 +59,7 @@ let changed = 0;
 const log = [];
 
 // 1) HTML: ?v= stamps
-for (const f of htmlFiles(ROOT)) {
+for (const f of htmlFiles(SITE)) {
   const src = readFileSync(f, 'utf8');
   const hits = (src.match(VRE) || []).length;
   if (!hits) continue;
@@ -68,31 +69,31 @@ for (const f of htmlFiles(ROOT)) {
 
 // 2) JS modules that stamp injected URLs (var V = '...')
 for (const rel of ['assets/js/site-nav.js', 'assets/js/site-footer.js']) {
-  const f = join(ROOT, rel);
+  const f = join(SITE, rel);
   try {
     const src = readFileSync(f, 'utf8');
     const next = src.replace(JSV, `$1${NEW}$2`);
-    if (next !== src) { writeFileSync(f, next); changed++; log.push(`${rel}: var V`); }
+    if (next !== src) { writeFileSync(f, next); changed++; log.push(`site/${rel}: var V`); }
   } catch {}
 }
 
 // 3) service worker VERSION
 {
-  const f = join(ROOT, 'sw.js');
+  const f = join(SITE, 'sw.js');
   try {
     const src = readFileSync(f, 'utf8');
     const next = src.replace(SWRE, `$1${NEW}$2`);
-    if (next !== src) { writeFileSync(f, next); changed++; log.push('sw.js: VERSION'); }
+    if (next !== src) { writeFileSync(f, next); changed++; log.push('site/sw.js: VERSION'); }
   } catch {}
 }
 
 // 4) sitemap.xml <lastmod>: content-aware, from git
 {
-  const f = join(ROOT, 'sitemap.xml');
+  const f = join(SITE, 'sitemap.xml');
   const day = `${NEW.slice(0, 4)}-${NEW.slice(4, 6)}-${NEW.slice(6, 8)}`;
   const strip = (s) => s.replace(VRE, '?v=');
   const committed = (rel) => {
-    try { return execFileSync('git', ['show', `HEAD:${rel}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); }
+    try { return execFileSync('git', ['show', `HEAD:site/${rel}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); }
     catch { return null; }   // new file, or not a git checkout
   };
   try {
@@ -102,13 +103,13 @@ for (const rel of ['assets/js/site-nav.js', 'assets/js/site-footer.js']) {
       (m, head, path, date, tail) => {
         const rel = path === '' ? 'index.html' : path;
         let now;
-        try { now = readFileSync(join(ROOT, rel), 'utf8'); } catch { return m; }
+        try { now = readFileSync(join(SITE, rel), 'utf8'); } catch { return m; }
         const before = committed(rel);
         if (before !== null && strip(before) === strip(now)) return m;
         if (date !== day) touched.push(rel);
         return head + day + tail;
       });
-    if (next !== src) { writeFileSync(f, next); changed++; log.push(`sitemap.xml: lastmod → ${day} for ${touched.join(', ')}`); }
+    if (next !== src) { writeFileSync(f, next); changed++; log.push(`site/sitemap.xml: lastmod → ${day} for ${touched.join(', ')}`); }
   } catch {}
 }
 

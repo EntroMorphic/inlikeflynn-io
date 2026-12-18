@@ -12,7 +12,7 @@ desktop.ini
 screenshots/
 *.log
 
-# ---- consolidated non-served archive drawer (docs, backups, explorations, snapshots) ----
+# ---- local-only drawers (old drafts and raw source drops live in the Design project's archive/) ----
 legacy_files/
 
 # ---- build / packaging artifacts ----
@@ -21,8 +21,7 @@ zip/
 ziptest/
 dist/
 
-# ---- source material (kept locally / in cloud, not in the repo) ----
-# Raw drops that the deployed site does not reference (it uses assets/).
+# ---- source material (kept in the Design project, not in the repo) ----
 uploads/
 *.pdf
 *.pptx
@@ -30,6 +29,6 @@ uploads/
 *.docx
 *.doc
 
-# ---- dependencies (only if a toolchain is ever added) ----
+# ---- dependencies (the tooling has none today) ----
 node_modules/
 .cache/

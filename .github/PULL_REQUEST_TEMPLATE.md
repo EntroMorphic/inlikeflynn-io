@@ -11,9 +11,9 @@
 
 ## Checklist
 
-- [ ] Tested locally via `python3 -m http.server` (not `file://`)
-- [ ] Verified on a narrow (mobile) viewport
-- [ ] If assets moved/added: every reference updated; game audio works from `/` **and** `/pages/*`
-- [ ] Bumped the asset cache version (`?v=`) if any asset changed
-- [ ] Updated `CHANGELOG.md`
-- [ ] CI (links + cache-tag) passes
+- [ ] Previewed with `npm run serve` (desktop and a narrow phone width)
+- [ ] Copy changed on a rich page? The same change is in its twin under `site/text/`
+- [ ] Assets moved or added: every reference updated; game audio works from `/` **and** `/pages/*`
+- [ ] Ran `npm run bump` (cache stamps + sitemap dates)
+- [ ] `npm run check` passes
+- [ ] Added a line to `CHANGELOG.md`

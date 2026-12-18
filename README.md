@@ -1,184 +1,127 @@
 # inlikeflynn.io
 
-Marketing site for **Flynn** — an embedded, self-calibrating anomaly detector for
-industrial telemetry. *Equipment talks. Flynn listens.*
+The marketing site for **Flynn** by FLYNNCOMM, LLC: deterministic, on-device
+equipment-health intelligence. *Equipment talks. Flynn listens.*
 
-A static, dependency-light site with a custom Tron-flavored visual system — and a
-fully playable arcade game hidden inside it.
+A static site with no build step, a Tron-flavored visual system, a text-only edition
+for terminal browsers and screen readers, and a playable arcade game hidden inside it.
 
-![status](https://img.shields.io/badge/status-live-1f8a5b) ![license](https://img.shields.io/badge/license-proprietary-ff8a3a) ![build](https://img.shields.io/badge/build-no%20build%20step-47d8ff) ![hosting](https://img.shields.io/badge/hosting-GitHub%20Pages-555)
-
----
-
-## Stack
-
-- **Plain HTML/CSS** — no build step, no framework for the site itself.
-- **three.js (vendored, trimmed)** — the volumetric "grid void" backdrop
-  (`assets/js/grid-void.js`), shared across every page. `assets/js/three.min.js` is a
-  **subset build of three r149** containing only the 35 classes the site uses (109 KB
-  gzipped, down from 148 KB). It's built by `scripts/three-subset.mjs` (the header there
-  has the one-line rebuild command), loaded with an SRI hash, and precached by the service
-  worker, so the grid renders fully offline and the served site has **zero external
-  `<script>` dependencies**.
-- **No framework on the served site.** The home page was previously the only page
-  to load React + in-browser Babel (for an optional **Tweaks** panel); that authoring
-  harness has been **removed from production** — the panel's settings are now baked in
-  statically (see [Production notes](#production-notes)). The old `*.jsx` Tweaks modules and
-  the `index_v1.html` rollback snapshot now live under `legacy_files/`, out of the served tree.
-- **Self-hosted fonts** (`assets/fonts/`, `assets/css/fonts.css`, SIL OFL 1.1, via
-  Fontsource): **Share** for body copy, **Share Tech** for section headings and subtitles,
-  **Share Tech Mono** for the nav, footer, labels, footnotes and game HUD, and **Orbitron**
-  only for the large hero display lines (*Equipment talks. Flynn listens.*). No font CDN:
-  the site makes no third-party requests at all.
-
-Everything loads from relative paths, so the site runs from any static host.
+[![Site](https://github.com/EntroMorphic/inlikeflynn-io/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/EntroMorphic/inlikeflynn-io/actions/workflows/site.yml)
+![license](https://img.shields.io/badge/license-proprietary-ff8a3a)
+![build](https://img.shields.io/badge/build-none-47d8ff)
+![hosting](https://img.shields.io/badge/hosting-GitHub%20Pages-555)
 
 ---
 
-## Structure
+## Quick start
 
-```
-index.html              Landing page
-why-flynn.html          One-page "Why Flynn" brief
-404.html                Branded not-found page (root-relative assets)
-sw.js                   Service worker (offline shell, cache-first assets)
-robots.txt              Crawl rules + sitemap pointer
-sitemap.xml             Indexed pages (lastmod maintained by bump-cache.mjs)
-site.webmanifest        PWA manifest
-pages/
-  whitepaper.html       Technical whitepaper (with sticky table of contents)
-  two-birds-one-stone.html  Field note: LINK / Swift
-  validation.html       Deployed-numbers / validation tables
-  roadmap.html          Composable-architecture roadmap
-  tiers.html            Engagement tiers
-  industries.html       Industry applications
-  team.html             Team
-text/                   Text-only edition of every page (no JS, terminal-browser friendly)
-assets/
-  css/                  styles.css (core), fonts.css, tron.css (Tron/void + game HUD),
-                        site-footer.css, install-button.css, infographic.css
-  fonts/                Share, Share Tech, Share Tech Mono, Orbitron (woff2 + OFL licenses)
-  js/                   grid-void.js (grid + game loader), grid-game.js (the game,
-                        loaded on demand), tron-fx.js, hero-waveform.js, site-nav.js,
-                        site-footer.js, anim-suspend.js, install-button.js,
-                        sw-register.js, three.min.js (three r149 subset)
-  anim/                 Embedded SVG animations (adaptive vs locked baseline)
-  img/                  logos, favicons, PWA icons, og-flynn.png, article photos (+ WebP),
-                        team/ headshots (JPEG + WebP)
-  audio/
-    music/              In-game soundtrack (synthwave)
-    sfx/                In-game sound effects
-scripts/                bump-cache.mjs (cache stamps + sitemap), three-subset.mjs,
-                        text-parity.mjs (text edition check), social/og-card.html
-docs/                   TECH-DEBT.md (audit log and resolutions)
-legacy_files/           Docs, backups, explorations, screenshots — not served, git-ignored
-.github/                CI workflow, issue/PR templates, CODEOWNERS
-uploads/                Source material (PDFs, logos, raw audio) — local only, git-ignored
-```
-
-The **root** is canonical. Asset references are relative, so the site runs from
-any static host; favicons/manifest and the 404 page use root-relative paths.
-
----
-
-## The hidden game — CYBERSPACE ANOMALOIDS 🕹️
-
-An easter-egg arcade game built into the grid-void engine. You *are* Flynn:
-equipment faults fly in as tumbling neon wireframe craft, and you shoot them down
-before they breach the threshold — a literal, playable version of the pitch.
-
-**Unlock it (any page):**
-- Type **`FLYNN`**, or
-- The **Konami code** — ↑ ↑ ↓ ↓ ← → ← → B A
-
-On phones, rotating to landscape also opens it.
-
-The game isn't part of the page weight: `grid-void.js` carries only a small loader.
-The first unlock shows a **boot HUD** while `grid-game.js`, the craft textures and the
-blaster sound banks download (with live progress; ESC hides it and the download keeps
-going). After that the same instance is reused for the rest of the visit, and the
-service worker serves those files from cache on every other page, so later launches
-skip straight to the coin-op **attract / splash screen** ("INSERT 25 CENTS"). Click the
-coin slot or press **Enter** to start.
-
-**Controls**
-- **Aim** — mouse / pointer (a targeting reticle locks onto craft and names the fault)
-- **Fire** — click (hold to charge a heavier shot)
-- **Death Blossom** — at a 12-combo it arms; press **SPACE** to unleash a homing
-  **Itano-Circus missile swarm** that clears the field
-- **Exit** — **ESC**
-
-**Mechanics**
-- Named equipment faults (`BEARING WEAR`, `CAVITATION`, `ARC FAULT`, …)
-- Waves that ramp in speed and count
-- Combo multiplier, score, and a `localStorage` high score
-- **TANDEM SCAN** cyan power-up → 40% slow-mo
-- Live **radar** plotting incoming anomalies; a **BREACH IMMINENT** alarm
-- Asteroids-style wireframe shatter on every kill
-- Full arcade HUD: framing brackets, scanline, radar sweep, readout modules
-
-**Audio**
-- Soundtrack: original synthwave by **entropywalker** (`assets/audio/music/`)
-- SFX (`assets/audio/sfx/`): blaster + heavy blaster, missile launch/travel, target
-  explosion, slow-mo sting. Sounds are decoded once and auto-trimmed of leading
-  silence so shots fire instantly.
-- Audio unlocks on first interaction (browser autoplay policy); a mute toggle
-  lives in the HUD.
-
-> The game's motion, fades, and audio require a **live, foreground browser tab** —
-> backgrounded tabs freeze animation timelines.
-
----
-
-## Run locally
-
-It's static — serve the folder with anything:
+Requires Node 20+ (for the tooling only; the site has no dependencies).
 
 ```bash
-python3 -m http.server 8000
-# then open http://localhost:8000
+npm run serve     # preview site/ at http://localhost:8000
+npm run check     # everything CI checks, except external links
+npm run bump      # re-stamp cache versions and sitemap dates before committing
 ```
 
-(Opening `index.html` via `file://` mostly works, but a local server avoids any
-fetch/CORS quirks with the audio buffers.)
+## Repository layout
 
-## Deploy
+```
+site/                     Everything that is deployed, and nothing else
+  index.html              Home
+  why-flynn.html          One-page brief
+  404.html                Self-contained not-found page
+  pages/                  Whitepaper, Two Birds field note, validation, industries,
+                          roadmap, tiers, team
+  text/                   Text-only edition of every page (no scripts, no images)
+  assets/
+    css/                  styles.css, fonts.css, tron.css, site-footer.css, …
+    fonts/                Share, Share Tech, Share Tech Mono, Orbitron (woff2 + OFL licenses)
+    js/                   grid-void.js (grid + game loader), grid-game.js (game, on demand),
+                          three.min.js (three r149 subset), nav/footer injectors, …
+    img/                  Logos, icons, social card, article photos, team/ headshots
+    anim/                 Embedded SVG animations
+    audio/                Game soundtrack and sound effects
+  sw.js                   Service worker (offline shell, cache-first assets)
+  CNAME  robots.txt  sitemap.xml  site.webmanifest  favicon.ico
+scripts/                  Tooling (Node, no dependencies)
+  check.mjs               All repo-side checks in one command
+  bump-cache.mjs          Cache stamps + content-aware sitemap dates
+  text-parity.mjs         Keeps site/text/ in step with the rich pages (+ .ignore list)
+  three-subset.mjs        Source of the trimmed three.js build
+  serve.mjs               Local preview server
+  social/og-card.html     Source of the link-preview image
+docs/                     TECH-DEBT.md (audit log and resolutions)
+archive/                  Retired files kept for reference; never deployed
+.github/                  Workflow (checks + deploy), Dependabot, templates, CODEOWNERS
+```
 
-Pushes to `main` deploy through **GitHub Pages** from the repo root. All paths are
-relative, so no extra configuration is needed. Nothing is fetched from third-party
-origins at runtime: fonts and three.js are self-hosted.
+## How it's built
 
-### Cache-busting (do this before each deploy)
+- **Plain HTML, CSS and JavaScript.** No framework, no bundler, no runtime dependencies.
+  Every page works from relative paths on any static host.
+- **three.js, vendored and trimmed.** The volumetric grid behind every page
+  (`site/assets/js/grid-void.js`) uses a subset build of three r149 holding only the
+  35 classes the site needs (109 KB gzipped). It's built from `scripts/three-subset.mjs`
+  and loaded with a Subresource Integrity hash.
+- **Self-hosted fonts** (SIL OFL 1.1): Share for body copy, Share Tech for headings,
+  Share Tech Mono for the nav, footer, labels and game HUD, Orbitron for the large hero
+  lines. The site makes no third-party requests.
+- **Service worker** for an offline shell and fast repeat visits; the game downloads
+  only when someone unlocks it.
+- **Text edition** at `/text/` for terminal browsers, screen readers and no-JS readers.
+  CI fails if it drifts from the rich pages.
 
-Mobile browsers cache `grid-void.js` / `tron.css` etc. hard, so returning visitors
-can run stale code after an update. Every local asset reference carries a `?v=`
-version tag (e.g. `grid-void.js?v=20260604-1530`); bumping the tag forces a fresh
-fetch. Run `node scripts/bump-cache.mjs` right before committing: it re-stamps every
-HTML page, the `var V` constants in `site-nav.js` / `site-footer.js` and `VERSION` in
-`sw.js`, and moves each changed page's `<lastmod>` in `sitemap.xml` to today. CI
-fails if those stamps disagree, if a three.js SRI hash doesn't match the file, or if
-the text edition has drifted from the rich pages.
+Lighthouse (desktop): 100 for performance, accessibility, best practices and SEO on
+every page. See `docs/TECH-DEBT.md` for the audit behind those numbers.
 
----
+## Deploying
 
-## Production notes
+Pushing to `main` runs the **Site** workflow (`.github/workflows/site.yml`):
 
-**The Tweaks panel has been removed from production.** The home page once loaded
-React + in-browser Babel to power a live Tweaks panel (fonts, glow, motion). That
-shipped a dev-only transpiler and ~2 MB of framework to every home-page visitor and
-printed a Babel console warning. It has been **stripped out**: the panel's chosen
-defaults (Orbitron headline, glow 1.2, motion on, scope speed 22) are now **baked in
-statically** — a `<style>` block plus `window.FLYNN_WAVE_SPEED` in `index.html` — so
-the page looks identical with no React, no Babel, and a clean console. The
-`tweaks-panel.jsx` / `tron-tweaks.jsx` modules and the `index_v1.html` rollback
-snapshot have since been moved out of the served tree into `legacy_files/` (kept local,
-git-ignored), so production no longer carries any React, Babel, or JSX at all.
+1. **Check:** `scripts/check.mjs` (cache stamps, integrity hashes, local links, text
+   edition, copy rules) and lychee for external links.
+2. **Deploy:** only if the checks pass, `site/` is published to GitHub Pages at
+   inlikeflynn.io. Nothing outside `site/` is ever published.
 
----
+Pushes to other branches and pull requests run the checks only. Before committing a
+change to anything in `site/`, run `npm run bump` so returning visitors get fresh files.
+
+## The hidden game: CYBERSPACE ANOMALOIDS
+
+An arcade game built into the grid engine. You *are* Flynn: equipment faults fly in as
+tumbling neon wireframe craft, and you shoot them down before they breach the threshold.
+
+**Unlock it on any page** by typing **`FLYNN`**, entering the **Konami code**
+(↑ ↑ ↓ ↓ ← → ← → B A), or rotating a phone to landscape.
+
+The first unlock shows a **boot HUD** while the game code, craft textures and sound banks
+download, with live progress (ESC hides it; the download continues). After that the same
+instance is reused for the rest of the visit, and the service worker serves those files
+from cache on every other page.
+
+**Controls:** aim with the pointer (the reticle names the fault it locks onto); click to
+fire, hold to charge; at a 12-combo press **SPACE** for the Death Blossom missile swarm;
+**ESC** pauses.
+
+**Mechanics:** named equipment faults (`BEARING WEAR`, `CAVITATION`, `ARC FAULT`, …),
+ramping waves, combo multiplier and a local high score, the **TANDEM SCAN** slow-mo
+power-up, live radar and a **BREACH IMMINENT** alarm.
+
+**Audio:** original synthwave by **entropywalker** (`site/assets/audio/music/`) and
+custom sound effects (`site/assets/audio/sfx/`), decoded once and trimmed of leading
+silence so shots fire instantly. Audio unlocks on first interaction; the HUD has a mute
+toggle, and the 404 page has its own Sound switch.
+
+## More
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): workflow, conventions, the Design mirror
+- [SECURITY.md](SECURITY.md): reporting a vulnerability
+- [CHANGELOG.md](CHANGELOG.md): what changed and when
+- [LICENSE](LICENSE): proprietary; © FLYNNCOMM, LLC
 
 ## Credits
 
-- **Music:** entropywalker — *Neon Nights*, *Chasing the Mirage*, *Silent Cinema*
-- **Design & build:** Flynn / inlikeflynn.io
+- **Music:** entropywalker: *Neon Nights*, *Chasing the Mirage*, *Silent Cinema*
+- **Design & build:** FLYNNCOMM, LLC
 
-*Get in like Flynn.* 🟧🟦
+*Get in like Flynn.*

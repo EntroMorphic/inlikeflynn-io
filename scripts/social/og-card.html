@@ -1,11 +1,11 @@
 <!doctype html>
 <!--
-  Source for assets/img/og-flynn.png (the link-preview card on LinkedIn, Slack, X, iMessage…).
+  Source for site/assets/img/og-flynn.png (the link-preview card on LinkedIn, Slack, X, iMessage…).
   Edit the copy here, then render at exactly 1200×630:
 
       npx playwright screenshot --viewport-size=1200,630 scripts/social/og-card.html /tmp/og.png
 
-  and recompress into assets/img/og-flynn.png (any PNG optimizer; keep it under ~150 KB).
+  and recompress into site/assets/img/og-flynn.png (any PNG optimizer; keep it under ~150 KB).
   Uses the site's own self-hosted fonts and logo, so it always matches the live hero.
 -->
 <html lang="en">
@@ -13,8 +13,8 @@
 <meta charset="utf-8" />
 <title>Flynn social card</title>
 <style>
-  @font-face { font-family: "Orbitron"; font-weight: 400 900; src: url("../../assets/fonts/orbitron-latin-wght-normal.woff2") format("woff2"); }
-  @font-face { font-family: "Share Tech Mono"; src: url("../../assets/fonts/share-tech-mono-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Orbitron"; font-weight: 400 900; src: url("../../site/assets/fonts/orbitron-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Share Tech Mono"; src: url("../../site/assets/fonts/share-tech-mono-latin-400-normal.woff2") format("woff2"); }
   :root { --cyan: oklch(0.88 0.16 200); --orange: oklch(0.76 0.21 48); --ink: #eef3f7; --mid: #8fa3b1; }
   html, body { margin: 0; }
   body {
@@ -63,7 +63,7 @@
     <div class="spec">8,480 bytes<b>·</b>bare-metal<b>·</b>deterministic<b>·</b>auditable</div>
     <div class="bar"></div>
   </div>
-  <img class="logo" src="../../assets/img/flynn-logo.png" width="256" height="256" alt="" />
+  <img class="logo" src="../../site/assets/img/flynn-logo.png" width="256" height="256" alt="" />
   <div class="url">inlikeflynn.io</div>
 </body>
 </html>

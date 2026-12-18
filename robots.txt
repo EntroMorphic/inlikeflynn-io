@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-
-
-# Repo-only material, not part of the site
-Disallow: /legacy_files/
-
-Sitemap: https://inlikeflynn.io/sitemap.xml
