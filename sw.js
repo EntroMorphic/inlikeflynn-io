@@ -12,7 +12,7 @@
    ========================================================================== */
 'use strict';
 
-var VERSION = '20261218-0304';
+var VERSION = '20261218-0310';
 var CACHE = 'flynn-' + VERSION;
 
 // Offline app shell — every LOCAL asset the home page needs to render the full
